@@ -328,9 +328,14 @@
     </button>
 
     <div class="flex items-center gap-2 pointer-events-auto">
-      <button id="btnMute" type="button" aria-label="Toggle Sound" class="bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/20 text-white p-2 rounded-full shadow-lg transition">
+      <button id="btnMute" type="button" aria-label="Toggle Sound" class="bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/20 text-white px-2.5 py-2 rounded-full shadow-lg transition flex items-center gap-1.5 text-xs">
         <span id="muteIcon" class="block w-4 h-4 leading-4 text-center text-sm">🔊</span>
+        <span id="musicStatus" class="hidden sm:inline text-amber-100/90 font-medium">Music</span>
       </button>
+      <label title="Pick an MP3/audio file to play" class="bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/20 text-amber-100 px-2.5 py-2 rounded-full shadow-lg transition cursor-pointer text-xs font-medium">
+        <span>🎵</span>
+        <input id="audioFileInput" type="file" accept="audio/*" class="hidden">
+      </label>
     </div>
   </header>
 
@@ -338,6 +343,8 @@
   <div id="ytMusicHost" class="fixed w-px h-px overflow-hidden opacity-0 pointer-events-none -z-50" aria-hidden="true">
     <div id="ytPlayer"></div>
   </div>
+  <!-- Optional local/direct audio fallback element (e.g. song.mp3 beside index.html) -->
+  <audio id="bgAudioFallback" loop preload="auto" playsinline class="hidden"></audio>
 
   <!-- Bottom 7-Dot Progress Indicator -->
   <nav aria-label="Stages" class="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center pointer-events-none" style="padding-bottom: calc(var(--safe-bottom) + 0.85rem);">
@@ -401,7 +408,7 @@
         <p class="text-amber-300 text-xs uppercase tracking-[0.22em] font-semibold mb-1">Celebrating You</p>
         <h2 class="font-display font-bold section-title text-white mb-2">
           Happy Birthday,<br>
-          <span id="treeName" class="text-amber-300">Apeksha</span>!
+          <span id="treeName" class="text-amber-300">Tanvi</span>!
         </h2>
         <p class="text-pink-100/90 body-fluid mb-4">
           Wishing you a radiant <span id="treeAge" class="font-bold text-amber-200">21</span>st year filled with laughter, love, and unforgettable moments.
@@ -486,8 +493,8 @@
   <!-- ========================================================= -->
   <section id="stage4" class="stage bg-plum-stage text-center">
     <p class="text-amber-300 text-xs uppercase tracking-[0.22em] font-semibold mb-1">Tap each balloon</p>
-    <h2 class="font-display font-bold section-title text-white mb-1">5 Reasons You're Amazing</h2>
-    <p id="balloonStatus" class="text-pink-100/75 text-xs sm:text-sm mb-4">Popped 0 of 5 🎈</p>
+    <h2 class="font-display font-bold section-title text-white mb-1">4 Birthday Wishes For You</h2>
+    <p id="balloonStatus" class="text-pink-100/75 text-xs sm:text-sm mb-4">Popped 0 of 4 🎈</p>
 
     <!-- Balloons row -->
     <div id="balloonsRow" class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-5 max-w-2xl"></div>
@@ -602,7 +609,7 @@
     <div class="text-6xl sm:text-7xl mb-3">🎉</div>
     <p class="text-amber-300 text-xs sm:text-sm uppercase tracking-[0.24em] font-semibold mb-1">Cheers To You</p>
     <h2 class="font-display font-bold hero-title text-white golden-glow mb-3">
-      Happy Birthday, <span id="finaleName">Apeksha</span>!
+      Happy Birthday, <span id="finaleName">Tanvi</span>!
     </h2>
     <p class="text-pink-100/90 body-fluid max-w-md mb-7">
       May every wish you made today turn into a beautiful memory this year. 💖
@@ -641,8 +648,8 @@
     /**
      * =========================================================================
      * 0. 40-PHOTO HANGING POLAROID ROPE TIMELINE DATA
-     *    Replace `src` with your own image URL or relative filename (e.g. "1.jpg").
-     *    Empty `src` automatically uses an instant SVG data-URI illustrated card.
+     *    Slots 1-39 point to Photo1.jpg .. Photo39.jpg; slot 40 uses SVG fallback.
+     *    Image onerror automatically falls back to the SVG illustrated card.
      * =========================================================================
      */
     const MEMORY_PHOTOS = (function buildMemorySlots() {
@@ -661,8 +668,9 @@
       const list = [];
       for (let i = 0; i < 40; i++) {
         const num = String(i + 1).padStart(2, "0");
+        const photoSrc = i < 39 ? "Photo" + (i + 1) + ".jpg" : "";
         list.push({
-          src: "",
+          src: photoSrc,
           caption: captions[i % captions.length] + " ✨",
           date: "Memory #" + num
         });
@@ -681,16 +689,15 @@
     let lastFrameTime = 0;
 
     const config = {
-      name: "Apeksha",
+      name: "Tanvi",
       age: "21",
       reasons: [
-        "You remember the little things others forget",
-        "My worst days instantly get better when you call",
-        "Your laugh is genuinely my favorite sound",
-        "The world is so much kinder with you in it",
-        "You believed in me even when I doubted myself"
+        "Wish your next year is kind towards you",
+        "You get whatever you desire or crave for",
+        "All the energy-consuming things (and people) go away",
+        "Your academic spark comes back"
       ],
-      letter: "Dear Apeksha,\n\nI keep thinking about how lucky I am to have you in my life. Thank you for every laugh, every quiet moment, and every time you stood by me. This year, I hope life is gentle, bright, and full of everything your heart wishes for.\n\nWith all my love,\nForever cheering for you ✨"
+      letter: "Dear Tanvi,\n\nWarmest birthday wishes on turning 21! May this new chapter bring you bright days, genuine smiles, and every blessing you have been hoping for.\n\nWith all my love,\nForever cheering for you ✨"
     };
 
     function clearTimers() {
@@ -720,11 +727,11 @@
 
     /**
      * =========================================================================
-     * 2. YOUTUBE BACKGROUND MUSIC CONTROLLER (Sudh Budh khoyi - Twin Strings)
-     *    & SYNTHESIZED WEB AUDIO FALLBACK
+     * 2. YOUTUBE BACKGROUND MUSIC CONTROLLER & SYNTHESIZED WEB AUDIO FALLBACK
      * =========================================================================
      */
     const YT_MUSIC_VIDEO_ID = "PUHbKn72Azc";
+    const LOCAL_AUDIO_SRC = "Tose Naina Mickey Virus Video Song Manish Paul - T-Series.mp3";
 
     const ytMusic = {
       player: null,
@@ -732,86 +739,164 @@
       unlocked: false,
       muted: false,
       pendingPlay: true,
+      fallbackTimer: null,
+      synthActive: false,
+
+      setStatus: function (label) {
+        const el = document.getElementById("musicStatus");
+        if (el) el.textContent = label;
+      },
 
       init: function () {
         if (this.player || typeof YT === "undefined" || !YT.Player) return;
         const self = this;
-        this.player = new YT.Player("ytPlayer", {
-          height: "1",
-          width: "1",
-          videoId: YT_MUSIC_VIDEO_ID,
-          playerVars: {
-            autoplay: 1,
-            loop: 1,
-            playlist: YT_MUSIC_VIDEO_ID,
-            controls: 0,
-            disablekb: 1,
-            fs: 0,
-            modestbranding: 1,
-            playsinline: 1,
-            rel: 0,
-            iv_load_policy: 3
-          },
-          events: {
-            onReady: function (event) {
-              self.ready = true;
-              try {
-                event.target.setVolume(65);
-                if (self.muted) {
-                  event.target.mute();
-                } else {
-                  event.target.unMute();
-                }
-                event.target.playVideo();
-              } catch (e) {}
+        const origin = (window.location && window.location.origin && window.location.origin.startsWith("http"))
+          ? window.location.origin
+          : undefined;
+        try {
+          this.player = new YT.Player("ytPlayer", {
+            height: "1",
+            width: "1",
+            videoId: YT_MUSIC_VIDEO_ID,
+            playerVars: {
+              autoplay: 1,
+              loop: 1,
+              playlist: YT_MUSIC_VIDEO_ID,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0,
+              iv_load_policy: 3,
+              origin: origin
             },
-            onStateChange: function (event) {
-              if (event.data === YT.PlayerState.ENDED) {
+            events: {
+              onReady: function (event) {
+                self.ready = true;
                 try {
-                  event.target.seekTo(0, true);
+                  event.target.setVolume(65);
+                  // Start muted for autoplay compliance, then unmute on first user gesture
+                  event.target.mute();
                   event.target.playVideo();
+                  self.setStatus("Tap to Unmute");
                 } catch (e) {}
-              } else if (event.data === YT.PlayerState.PLAYING) {
-                self.unlocked = true;
-                self.pendingPlay = false;
+              },
+              onError: function () {
+                self.startFallbackAudio(true);
+              },
+              onStateChange: function (event) {
+                if (event.data === YT.PlayerState.ENDED) {
+                  try {
+                    event.target.seekTo(0, true);
+                    event.target.playVideo();
+                  } catch (e) {}
+                } else if (event.data === YT.PlayerState.PLAYING) {
+                  self.unlocked = true;
+                  self.pendingPlay = false;
+                  self.stopFallbackAudio();
+                  self.setStatus(self.muted ? "Muted" : "Playing");
+                }
               }
             }
+          });
+        } catch (e) {
+          this.startFallbackAudio(true);
+        }
+      },
+
+      startFallbackAudio: function (notifyUser) {
+        if (this.muted) return;
+        const audioEl = document.getElementById("bgAudioFallback");
+        if (audioEl && LOCAL_AUDIO_SRC) {
+          if (!audioEl.src) audioEl.src = LOCAL_AUDIO_SRC;
+          audioEl.volume = 0.55;
+          audioEl.play().then(function () {
+            ytMusic.setStatus("Playing");
+          }).catch(function () {});
+          return;
+        }
+        // Gentle Web Audio ambient music-box loop if YouTube is blocked in iframe/sandbox
+        if (!this.synthActive) {
+          this.synthActive = true;
+          const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 783.99];
+          let step = 0;
+          const playStep = function () {
+            if (ytMusic.muted || ytMusic.unlocked) return;
+            sound.tone(notes[step % notes.length], "sine", 0.65, 0.035, 0);
+            step++;
+          };
+          playStep();
+          this.fallbackTimer = setInterval(playStep, 720);
+          this.setStatus("Ambient");
+          if (notifyUser) {
+            showToast("YouTube blocked here — playing soft ambient fallback");
           }
-        });
+        }
+      },
+
+      stopFallbackAudio: function () {
+        if (this.fallbackTimer) {
+          clearInterval(this.fallbackTimer);
+          this.fallbackTimer = null;
+        }
+        this.synthActive = false;
+        const audioEl = document.getElementById("bgAudioFallback");
+        if (audioEl && !audioEl.paused) {
+          try { audioEl.pause(); } catch (e) {}
+        }
       },
 
       unlockAndPlay: function () {
         this.pendingPlay = true;
         if (!this.ready || !this.player) {
           this.init();
+          if (!this.muted) this.startFallbackAudio(false);
           return;
         }
         try {
           if (this.muted) {
             this.player.mute();
+            this.setStatus("Muted");
           } else {
             this.player.unMute();
             this.player.setVolume(65);
+            this.player.playVideo();
+            this.setStatus("Playing");
           }
-          this.player.playVideo();
           this.unlocked = true;
-        } catch (e) {}
+        } catch (e) {
+          this.startFallbackAudio(true);
+        }
       },
 
       setMuted: function (muteState) {
         this.muted = Boolean(muteState);
         const icon = document.getElementById("muteIcon");
         if (icon) icon.textContent = this.muted ? "🔇" : "🔊";
-        if (this.ready && this.player) {
-          try {
-            if (this.muted) {
-              this.player.mute();
-            } else {
+        const audioEl = document.getElementById("bgAudioFallback");
+        if (this.muted) {
+          this.stopFallbackAudio();
+          this.setStatus("Muted");
+          if (this.ready && this.player) {
+            try { this.player.mute(); } catch (e) {}
+          }
+        } else {
+          if (audioEl && LOCAL_AUDIO_SRC) {
+            audioEl.play().catch(function () {});
+          }
+          if (this.ready && this.player) {
+            try {
               this.player.unMute();
               this.player.setVolume(65);
               this.player.playVideo();
+              this.setStatus("Playing");
+            } catch (e) {
+              this.startFallbackAudio(false);
             }
-          } catch (e) {}
+          } else {
+            this.startFallbackAudio(false);
+          }
         }
       },
 
@@ -849,30 +934,34 @@
         return ytMusic.muted;
       },
       init: function () {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.ctx = new AC();
-        }
-        if (this.ctx && this.ctx.state === "suspended") {
-          this.ctx.resume().catch(function () {});
-        }
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(function () {});
+          }
+        } catch (e) {}
       },
       tone: function (freq, type, dur, vol, delay) {
         if (this.muted) return;
         this.init();
         if (!this.ctx) return;
-        const start = this.ctx.currentTime + (delay || 0);
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(vol || 0.08, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + (dur || 0.25));
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(start);
-        osc.stop(start + (dur || 0.25) + 0.02);
+        try {
+          const start = this.ctx.currentTime + (delay || 0);
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.08, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + (dur || 0.25));
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + (dur || 0.25) + 0.02);
+        } catch (e) {}
       },
       chime: function () {
         const notes = [523.25, 659.25, 783.99, 1046.5];
@@ -1154,7 +1243,6 @@
         const t = getTargetHeart();
         const direct = Math.atan2(dy, dx);
         const ideal = Math.atan2(t.y - bow.ay, t.x - bow.ax);
-        // Gentle Cupid assist toward the heart
         const finalAngle = Math.abs(direct - ideal) < 0.9 ? direct * 0.35 + ideal * 0.65 : direct;
         const speed = Math.min(1150, Math.max(760, dist * 10));
         bow.vx = Math.cos(finalAngle) * speed;
@@ -1195,7 +1283,6 @@
       cupidCtx.clearRect(0, 0, cW, cH);
       const t = getTargetHeart();
 
-      // Dotted guide line
       cupidCtx.save();
       cupidCtx.setLineDash([6, 9]);
       cupidCtx.strokeStyle = "rgba(245, 200, 107, 0.32)";
@@ -1227,7 +1314,6 @@
         }
       }
 
-      // Draw bow
       const pullBack = bow.dragging ? -Math.min(68, Math.hypot(bow.ax - bow.px, bow.ay - bow.py) * 0.65) : -14;
       cupidCtx.save();
       cupidCtx.translate(bow.ax, bow.ay);
@@ -1248,7 +1334,6 @@
       cupidCtx.stroke();
       cupidCtx.restore();
 
-      // Draw arrow
       if (!bow.hit) {
         const ax = bow.flying ? bow.x : bow.ax + Math.cos(bow.angle) * (pullBack + 24);
         const ay = bow.flying ? bow.y : bow.ay + Math.sin(bow.angle) * (pullBack + 24);
@@ -1282,14 +1367,127 @@
     const treeCtx = treeCanvas.getContext("2d");
     let tW = window.innerWidth;
     let tH = window.innerHeight;
+    let treeBranches = [];
     let treeLeaves = [];
-    let treeProgress = 0;
+    let treeElapsed = 0;
+    let treeSparkled = false;
+
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function evalQuadBezier(p0, p1, p2, t) {
+      const inv = 1 - t;
+      return {
+        x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+        y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+      };
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function easeOutBack(t) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    function buildBranchSkeleton(cx, baseY, canopyY, scale) {
+      const rand = seededRand(2107);
+      const branches = [];
+      const tips = [];
+
+      function addBranch(depth, startDelay, duration, p0, angle, length, width, bend) {
+        const rad = (angle * Math.PI) / 180;
+        const p2 = {
+          x: p0.x + Math.cos(rad) * length,
+          y: p0.y + Math.sin(rad) * length
+        };
+        const perp = rad + Math.PI / 2;
+        const p1 = {
+          x: (p0.x + p2.x) * 0.5 + Math.cos(perp) * bend,
+          y: (p0.y + p2.y) * 0.5 + Math.sin(perp) * bend
+        };
+        const seg = {
+          depth: depth,
+          startDelay: startDelay,
+          duration: duration,
+          p0: p0,
+          p1: p1,
+          p2: p2,
+          width: width,
+          progress: 0,
+          doneAt: startDelay + duration,
+          swayPhase: rand() * Math.PI * 2
+        };
+        branches.push(seg);
+
+        if (depth >= 3) {
+          tips.push({ x: p2.x, y: p2.y, bloomAt: seg.doneAt + 0.04 });
+          return;
+        }
+
+        const childCount = depth === 0 ? 3 : depth === 1 ? 2 : 2;
+        const spread = depth === 0 ? 34 : depth === 1 ? 28 : 24;
+        for (let i = 0; i < childCount; i++) {
+          const frac = childCount === 1 ? 0 : (i / (childCount - 1)) * 2 - 1;
+          const childAngle = angle + frac * spread + (rand() - 0.5) * 10;
+          const childLen = length * (0.66 + rand() * 0.14);
+          const childWidth = Math.max(2, width * 0.62);
+          const childBend = (rand() - 0.5) * length * 0.24;
+          addBranch(
+            depth + 1,
+            seg.doneAt - 0.06,
+            duration * 0.85,
+            { x: p2.x, y: p2.y },
+            childAngle,
+            childLen,
+            childWidth,
+            childBend
+          );
+        }
+      }
+
+      const trunkLen = Math.max(70, (baseY - canopyY) * 0.68);
+      addBranch(0, 0.05, 0.85, { x: cx, y: baseY }, -90, trunkLen, Math.max(10, scale * 1.15), (rand() - 0.5) * 14);
+      return { branches: branches, tips: tips };
+    }
+
+    function drawPartialQuadBezier(ctx, seg, progress, windOffsetX) {
+      const steps = 18;
+      const maxT = Math.max(0.01, Math.min(1, progress));
+      const p0 = { x: seg.p0.x + windOffsetX * 0.25, y: seg.p0.y };
+      const p1 = { x: seg.p1.x + windOffsetX * 0.65, y: seg.p1.y };
+      const p2 = { x: seg.p2.x + windOffsetX, y: seg.p2.y };
+
+      ctx.beginPath();
+      const first = evalQuadBezier(p0, p1, p2, 0);
+      ctx.moveTo(first.x, first.y);
+      for (let i = 1; i <= steps; i++) {
+        const t = (i / steps) * maxT;
+        const pt = evalQuadBezier(p0, p1, p2, t);
+        ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = seg.depth === 0 ? "#4a2328" : seg.depth === 1 ? "#5c2b32" : "#733742";
+      ctx.lineWidth = seg.width;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
 
     function initStage2() {
       const s = sizeCanvasHiDPI(treeCanvas, treeCtx);
       tW = s.w;
       tH = s.h;
-      treeProgress = 0;
+      treeElapsed = 0;
+      treeSparkled = false;
+      treeBranches = [];
       treeLeaves = [];
 
       const splash = document.getElementById("stage2Splash");
@@ -1300,24 +1498,52 @@
 
       const isMobile = tW < 768;
       const cx = isMobile ? tW * 0.5 : tW * 0.68;
-      const cy = isMobile ? tH * 0.30 : tH * 0.44;
+      // Lift canopy center upward so the leaves sit right over the upper branches
+      const cy = isMobile ? tH * 0.23 : tH * 0.33;
+      const baseY = isMobile ? tH * 0.64 : tH * 0.94;
       const scale = isMobile ? Math.min(tW * 0.02, 8.8) : Math.min(tW * 0.0135, 13);
+
+      const skeleton = buildBranchSkeleton(cx, baseY, cy, scale);
+      treeBranches = skeleton.branches;
+
+      const rand = seededRand(8402);
       const colors = ["#ff6b9d", "#fda4af", "#f5c86b", "#fde68a", "#fb7185", "#f9a8d4"];
 
-      for (let i = 0; i < 220; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const r = Math.pow(Math.random(), 0.5);
+      // Dense heart-shaped canopy leaves (outer ring + inner fill)
+      const leafCount = 520;
+      for (let i = 0; i < leafCount; i++) {
+        const a = rand() * Math.PI * 2;
+        const isRim = i < leafCount * 0.35;
+        const r = isRim
+          ? 0.92 + rand() * 0.14
+          : Math.pow(rand(), 0.34);
         const hx = 16 * Math.pow(Math.sin(a), 3);
         const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+        const targetX = cx + hx * scale * r;
+        const targetY = cy + hy * scale * r;
+
+        let nearestTip = skeleton.tips[i % skeleton.tips.length] || { x: cx, y: cy, bloomAt: 1.8 };
+        let bestDist = Infinity;
+        for (let k = 0; k < skeleton.tips.length; k++) {
+          const tip = skeleton.tips[k];
+          const d = Math.hypot(tip.x - targetX, tip.y - targetY);
+          if (d < bestDist) {
+            bestDist = d;
+            nearestTip = tip;
+          }
+        }
+
         treeLeaves.push({
-          x: cx + hx * scale * r,
-          y: cy + hy * scale * r,
-          size: Math.random() * 7 + 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: (Math.random() - 0.5) * 45,
-          delay: 0.25 + Math.random() * 0.55,
+          x: targetX,
+          y: targetY,
+          originX: nearestTip.x,
+          originY: nearestTip.y,
+          size: isRim ? rand() * 6.5 + 6.5 : rand() * 7.5 + 5.5,
+          color: colors[Math.floor(rand() * colors.length)],
+          rot: (rand() - 0.5) * 45,
+          delay: nearestTip.bloomAt + rand() * 0.48,
           s: 0,
-          phase: Math.random() * Math.PI * 2
+          phase: rand() * Math.PI * 2
         });
       }
 
@@ -1325,34 +1551,54 @@
         splash.style.opacity = "0";
         splash.style.pointerEvents = "none";
         greet.style.opacity = "1";
-      }, 1500));
+      }, 2400));
     }
 
     function updateStage2(dt, nowSec) {
       treeCtx.clearRect(0, 0, tW, tH);
-      treeProgress = Math.min(1, treeProgress + dt * 0.55);
+      treeElapsed += dt;
 
       const isMobile = tW < 768;
       const cx = isMobile ? tW * 0.5 : tW * 0.68;
-      const cy = isMobile ? tH * 0.30 : tH * 0.44;
+      const cy = isMobile ? tH * 0.30 : tH * 0.42;
 
-      // Trunk
-      treeCtx.strokeStyle = "#4a2328";
-      treeCtx.lineWidth = 14;
-      treeCtx.lineCap = "round";
-      treeCtx.beginPath();
-      treeCtx.moveTo(cx, tH);
-      treeCtx.lineTo(cx, tH - (tH - cy) * 0.72 * Math.min(1, treeProgress * 1.4));
-      treeCtx.stroke();
+      let allBranchesDone = true;
+      for (let i = 0; i < treeBranches.length; i++) {
+        const seg = treeBranches[i];
+        const rawT = (treeElapsed - seg.startDelay) / seg.duration;
+        seg.progress = Math.max(0, Math.min(1, rawT));
+        if (seg.progress < 1) allBranchesDone = false;
 
+        const eased = easeOutCubic(seg.progress);
+        const wind = seg.progress >= 1 ? Math.sin(nowSec * 1.4 + seg.swayPhase) * (1.2 + seg.depth * 1.35) : 0;
+        if (eased > 0) {
+          drawPartialQuadBezier(treeCtx, seg, eased, wind);
+        }
+      }
+
+      let allLeavesBloomed = true;
       for (let i = 0; i < treeLeaves.length; i++) {
         const l = treeLeaves[i];
-        if (treeProgress > l.delay) l.s = Math.min(1, l.s + dt * 2.4);
-        if (l.s > 0) {
+        const leafT = (treeElapsed - l.delay) / 0.55;
+        if (leafT > 0) {
+          const clamped = Math.min(1, leafT);
+          l.s = clamped < 1 ? Math.max(0, easeOutBack(clamped)) : 1;
+          if (clamped < 1) allLeavesBloomed = false;
+
+          const sproutLerp = Math.min(1, leafT * 1.35);
+          const baseX = l.originX + (l.x - l.originX) * sproutLerp;
+          const baseY = l.originY + (l.y - l.originY) * sproutLerp;
           const sx = Math.sin(nowSec * 1.7 + l.phase) * 2.4;
           const sy = Math.cos(nowSec * 1.3 + l.phase) * 1.6;
-          drawMiniHeart(treeCtx, l.x + sx, l.y + sy, l.size * l.s, l.color, l.rot + sx * 2);
+          drawMiniHeart(treeCtx, baseX + sx, baseY + sy, l.size * l.s, l.color, l.rot + sx * 2);
+        } else {
+          allLeavesBloomed = false;
         }
+      }
+
+      if (allBranchesDone && allLeavesBloomed && !treeSparkled && treeElapsed > 1.2) {
+        treeSparkled = true;
+        spawnBurst(cx, cy, 42, false);
       }
     }
 
@@ -1398,12 +1644,13 @@
       const status = document.getElementById("balloonStatus");
       row.innerHTML = "";
       list.innerHTML = "";
-      status.textContent = "Popped 0 of 5 🎈";
+      status.textContent = "Popped 0 of 4 🎈";
 
-      const colors = ["#ff6b9d", "#f5c86b", "#a78bfa", "#34d399", "#fb923c"];
+      const colors = ["#ff6b9d", "#f5c86b", "#a78bfa", "#34d399"];
+      const totalBalloons = config.reasons.length;
       let popped = 0;
 
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < totalBalloons; i++) {
         (function (idx) {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -1423,15 +1670,15 @@
             const r = btn.getBoundingClientRect();
             spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 26, false);
             popped++;
-            status.textContent = "Popped " + popped + " of 5 🎈";
+            status.textContent = "Popped " + popped + " of " + totalBalloons + " 🎈";
 
             const card = document.createElement("div");
             card.className = "bg-white/10 backdrop-blur-md border border-amber-300/30 rounded-2xl px-4 py-2.5 text-left";
             card.innerHTML =
-              "<p class='text-[10px] font-bold uppercase tracking-widest text-amber-300'>Reason No. " + (idx + 1) + "</p>" +
+              "<p class='text-[10px] font-bold uppercase tracking-widest text-amber-300'>Wish No. " + (idx + 1) + "</p>" +
               "<p class='text-xs sm:text-sm text-white mt-0.5'>" + escapeHtml(config.reasons[idx] || "") + "</p>";
             list.appendChild(card);
-            if (popped === 5) sound.chime();
+            if (popped === totalBalloons) sound.chime();
           });
 
           row.appendChild(btn);
@@ -1480,7 +1727,8 @@
           const p = MEMORY_PHOTOS[idx];
           const x = ROPE_PAD + idx * CARD_GAP;
           const y = ropeY(x);
-          const imgSrc = p.src ? p.src : makePolaroidSvg(idx);
+          const fallbackSrc = makePolaroidSvg(idx);
+          const imgSrc = p.src ? p.src : fallbackSrc;
           const el = document.createElement("div");
           el.className = "hanging-polaroid " + (idx % 2 === 0 ? "sway-a" : "sway-b") + " absolute flex flex-col items-center cursor-pointer";
           el.style.left = x + "px";
@@ -1498,6 +1746,13 @@
             "<p class='font-script text-stone-800 text-[16px] leading-tight mt-2 truncate px-0.5'>" + escapeHtml(p.caption) + "</p>" +
             "<p class='text-[9px] text-stone-400 uppercase tracking-wider mt-0.5'>" + escapeHtml(p.date) + "</p>" +
             "</div>";
+
+          const imgEl = el.querySelector("img");
+          imgEl.addEventListener("error", function () {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = "1";
+            imgEl.src = fallbackSrc;
+          });
 
           el.addEventListener("click", function () {
             if (ropeDragged) return;
@@ -1522,7 +1777,15 @@
     function openLightbox(idx) {
       lightboxIdx = idx;
       const p = MEMORY_PHOTOS[idx];
-      document.getElementById("lightboxImg").src = p.src ? p.src : makePolaroidSvg(idx);
+      const fallbackSrc = makePolaroidSvg(idx);
+      const imgEl = document.getElementById("lightboxImg");
+      imgEl.dataset.fallbackApplied = "";
+      imgEl.onerror = function () {
+        if (imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.src = fallbackSrc;
+      };
+      imgEl.src = p.src ? p.src : fallbackSrc;
       document.getElementById("lightboxBadge").textContent = "#" + String(idx + 1).padStart(2, "0") + " / 40";
       document.getElementById("lightboxCaption").textContent = p.caption;
       document.getElementById("lightboxDate").textContent = p.date;
@@ -1582,6 +1845,19 @@
         document.getElementById("btnRopeRight").addEventListener("click", function () {
           vp.scrollBy({ left: CARD_GAP * 2, behavior: "smooth" });
         });
+
+        const bulkInput = document.getElementById("stage5BulkInput");
+        if (bulkInput) {
+          bulkInput.addEventListener("change", function (e) {
+            const files = Array.from(e.target.files || []).slice(0, MEMORY_PHOTOS.length);
+            if (!files.length) return;
+            files.forEach(function (file, idx) {
+              MEMORY_PHOTOS[idx].src = URL.createObjectURL(file);
+            });
+            renderRope();
+            showToast("Loaded " + files.length + " photos!");
+          });
+        }
 
         document.getElementById("btnLightboxClose").addEventListener("click", closeLightbox);
         document.getElementById("lightboxModal").addEventListener("click", function (e) {
@@ -1674,7 +1950,6 @@
       renderDots();
       goToStage("stage1");
 
-      // Unlock / start YouTube background music on the very first interaction
       function unlockMusicOnce() {
         ytMusic.unlockAndPlay();
         sound.init();
@@ -1682,12 +1957,36 @@
       document.addEventListener("pointerdown", unlockMusicOnce, { once: true, passive: true });
       document.addEventListener("keydown", unlockMusicOnce, { once: true });
 
-      document.getElementById("btnTopReplay").addEventListener("click", function () { goToStage("stage1"); });
-      document.getElementById("btnMute").addEventListener("click", function () { sound.toggleMute(); });
-      document.getElementById("btnStage1Skip").addEventListener("click", function () { goToStage("stage2"); });
-      document.getElementById("btnTreeNext").addEventListener("click", function () { goToStage("stage3"); });
-      document.getElementById("btnCakeNext").addEventListener("click", function () { goToStage("stage4"); });
-      document.getElementById("btnBalloonsNext").addEventListener("click", function () { goToStage("stage5"); });
+      // If YouTube IFrame API fails to load (e.g. offline/adblock/sandbox), enable fallback after 3s
+      setTimeout(function () {
+        if (!ytMusic.ready && !ytMusic.muted) {
+          ytMusic.startFallbackAudio(false);
+        }
+      }, 3000);
+
+      const audioPicker = document.getElementById("audioFileInput");
+      if (audioPicker) {
+        audioPicker.addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const audioEl = document.getElementById("bgAudioFallback");
+          if (!audioEl) return;
+          ytMusic.stopFallbackAudio();
+          if (ytMusic.ready && ytMusic.player) {
+            try { ytMusic.player.mute(); } catch (err) {}
+          }
+          audioEl.src = URL.createObjectURL(file);
+          audioEl.volume = 0.65;
+          ytMusic.setMuted(false);
+          audioEl.play().then(function () {
+            ytMusic.setStatus("Playing File");
+            showToast("Playing " + file.name);
+          }).catch(function () {
+            showToast("Tap 🔊 to start audio");
+          });
+        });
+      }
+
       document.getElementById("btnRopeNext").addEventListener("click", function () { goToStage("stage6"); });
       document.getElementById("btnWaxSeal").addEventListener("click", openEnvelope);
       document.getElementById("envelopeWrap").addEventListener("click", openEnvelope);
