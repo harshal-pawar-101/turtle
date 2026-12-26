@@ -653,6 +653,7 @@
      * =========================================================================
      */
     const MEMORY_PHOTOS = (function buildMemorySlots() {
+      const PHOTO_BASE_PATH = ""; // Optional folder prefix, e.g. "./photos/" or "assets/"
       const captions = [
         "Where our story sparked",
         "Laughing until we cried",
@@ -668,9 +669,10 @@
       const list = [];
       for (let i = 0; i < 40; i++) {
         const num = String(i + 1).padStart(2, "0");
-        const photoSrc = i < 39 ? "Photo" + (i + 1) + ".jpg" : "";
+        const photoSrc = i < 39 ? PHOTO_BASE_PATH + "Photo" + (i + 1) + ".jpg" : "";
         list.push({
           src: photoSrc,
+          index: i,
           caption: captions[i % captions.length] + " ✨",
           date: "Memory #" + num
         });
@@ -1126,6 +1128,37 @@
         "<text x='120' y='195' text-anchor='middle' font-family='sans-serif' font-size='10' fill='rgba(255,255,255,0.8)' letter-spacing='2'>TAP TO UPLOAD</text>" +
         "</svg>";
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function getPhotoCandidates(photoSrc) {
+      if (!photoSrc) return [];
+      const match = photoSrc.match(/^(.*?)(\.[^./?#]+)$/);
+      if (!match) return [photoSrc];
+      const base = match[1];
+      const exts = [".jpg", ".JPG", ".jpeg", ".JPEG", ".png", ".PNG", ".webp"];
+      const list = [photoSrc];
+      for (let i = 0; i < exts.length; i++) {
+        const candidate = base + exts[i];
+        if (list.indexOf(candidate) === -1) list.push(candidate);
+      }
+      return list;
+    }
+
+    function attachPhotoFallback(imgEl, photoSrc, fallbackSrc) {
+      const candidates = getPhotoCandidates(photoSrc);
+      let attempt = 0;
+      imgEl.dataset.fallbackApplied = "";
+      imgEl.onerror = function () {
+        attempt++;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt];
+          return;
+        }
+        if (imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.src = fallbackSrc;
+      };
+      imgEl.src = candidates.length ? candidates[0] : fallbackSrc;
     }
 
     /**
@@ -1728,7 +1761,16 @@
           const x = ROPE_PAD + idx * CARD_GAP;
           const y = ropeY(x);
           const fallbackSrc = makePolaroidSvg(idx);
-          const imgSrc = p.src ? p.src : fallbackSrc;
+          const candidateSrcs = p.src
+            ? [
+                p.src,
+                p.src.replace(/\.jpg$/i, ".JPG"),
+                p.src.replace(/\.jpg$/i, ".jpeg"),
+                p.src.replace(/\.jpg$/i, ".png"),
+                p.src.replace(/Photo(\d+)/i, "photo$1")
+              ]
+            : [fallbackSrc];
+          const imgSrc = candidateSrcs[0];
           const el = document.createElement("div");
           el.className = "hanging-polaroid " + (idx % 2 === 0 ? "sway-a" : "sway-b") + " absolute flex flex-col items-center cursor-pointer";
           el.style.left = x + "px";
@@ -1740,7 +1782,7 @@
             "<div class='clothespin z-20 mb-[-10px]'></div>" +
             "<div class='hanging-polaroid-frame w-[152px] p-2 pb-4 rounded-md'>" +
             "<div class='w-full aspect-[4/4.2] bg-slate-900 rounded-sm overflow-hidden relative'>" +
-            "<img src='" + imgSrc + "' alt='" + escapeHtml(p.date) + "' loading='lazy' class='w-full h-full object-cover pointer-events-none'/>" +
+            "<img src='" + imgSrc + "' alt='" + escapeHtml(p.date) + "' class='w-full h-full object-cover pointer-events-none'/>" +
             "<span class='absolute top-1.5 right-1.5 bg-black/55 text-amber-200 text-[9px] font-bold px-1.5 py-0.5 rounded-full'>" + String(idx + 1).padStart(2, "0") + "</span>" +
             "</div>" +
             "<p class='font-script text-stone-800 text-[16px] leading-tight mt-2 truncate px-0.5'>" + escapeHtml(p.caption) + "</p>" +
@@ -1748,11 +1790,7 @@
             "</div>";
 
           const imgEl = el.querySelector("img");
-          imgEl.addEventListener("error", function () {
-            if (imgEl.dataset.fallbackApplied) return;
-            imgEl.dataset.fallbackApplied = "1";
-            imgEl.src = fallbackSrc;
-          });
+          attachPhotoFallback(imgEl, p.src, fallbackSrc);
 
           el.addEventListener("click", function () {
             if (ropeDragged) return;
@@ -1779,13 +1817,7 @@
       const p = MEMORY_PHOTOS[idx];
       const fallbackSrc = makePolaroidSvg(idx);
       const imgEl = document.getElementById("lightboxImg");
-      imgEl.dataset.fallbackApplied = "";
-      imgEl.onerror = function () {
-        if (imgEl.dataset.fallbackApplied) return;
-        imgEl.dataset.fallbackApplied = "1";
-        imgEl.src = fallbackSrc;
-      };
-      imgEl.src = p.src ? p.src : fallbackSrc;
+      attachPhotoFallback(imgEl, p.src, fallbackSrc);
       document.getElementById("lightboxBadge").textContent = "#" + String(idx + 1).padStart(2, "0") + " / 40";
       document.getElementById("lightboxCaption").textContent = p.caption;
       document.getElementById("lightboxDate").textContent = p.date;
