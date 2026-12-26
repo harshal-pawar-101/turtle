@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Happy Birthday Wishes ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-plum: radial-gradient(circle at 50% 25%, #5b1846 0%, #2b0f2c 52%, #16071b 100%);
+      --bg-crimson: radial-gradient(circle at 50% 50%, #d91b5c 0%, #9b1239 58%, #4c0519 100%);
+      --gold: #f5c86b;
+      --rose: #ff6b9d;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-plum);
+      color: #fff7fa;
+      overscroll-behavior: none;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Stage container system */
+    .stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--safe-top) + 3.5rem) calc(var(--safe-right) + 1rem) calc(var(--safe-bottom) + 4rem) calc(var(--safe-left) + 1rem);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth), visibility 0.65s ease;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .stage.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    .bg-plum-stage {
+      background: var(--bg-plum);
+    }
+
+    .bg-crimson-stage {
+      background: var(--bg-crimson);
+    }
+
+    /* Fluid typography */
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 4.25rem);
+      line-height: 1.08;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 4.2vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .body-fluid {
+      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+    }
+
+    /* Gold pill button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c86b 0%, #f09d51 55%, #e85d75 100%);
+      color: #260a1d;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(245, 200, 107, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      transform: translate3d(0, -2px, 0) scale(1.03);
+      box-shadow: 0 14px 32px rgba(245, 200, 107, 0.5);
+    }
+
+    .btn-gold:active {
+      transform: translate3d(0, 1px, 0) scale(0.97);
+    }
+
+    /* Stage 1: Floating target heart */
+    @keyframes floatHeart {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -10px, 0) scale(1.05); }
+    }
+
+    .heart-target {
+      animation: floatHeart 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(255, 107, 157, 0.65));
+      will-change: transform;
+    }
+
+    /* Stage 2: Splash text glow */
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 18px rgba(245, 200, 107, 0.55), 0 0 40px rgba(255, 107, 157, 0.35); }
+      50% { text-shadow: 0 0 28px rgba(245, 200, 107, 0.9), 0 0 60px rgba(255, 107, 157, 0.65); }
+    }
+
+    .golden-glow {
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    /* Stage 3: Cake animations */
+    .cake-part {
+      opacity: 0;
+      transform: translate3d(0, -40px, 0) scale(0.92);
+      transition: opacity 0.6s var(--ease-smooth), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cake-part.show {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      50% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 0.9; }
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flicker 0.55s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.95));
+    }
+
+    /* Stage 4: Balloons */
+    @keyframes balloonBob {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+      50% { transform: translate3d(0, -12px, 0) rotate(2deg); }
+    }
+
+    .balloon-btn {
+      animation: balloonBob 3.2s ease-in-out infinite;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+
+    .balloon-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .balloon-btn.popped {
+      transform: scale(1.5) !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Stage 5: Hanging Polaroid Rope */
+    .rope-scroll-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .rope-scroll-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rope-scroll-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    @keyframes swayA {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.1deg); }
+    }
+
+    @keyframes swayB {
+      0%, 100% { transform: rotate(2.3deg); }
+      50% { transform: rotate(-2.1deg); }
+    }
+
+    .hanging-polaroid {
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    .hanging-polaroid.sway-a {
+      animation: swayA 4.6s ease-in-out infinite;
+    }
+
+    .hanging-polaroid.sway-b {
+      animation: swayB 5.2s ease-in-out infinite;
+    }
+
+    .hanging-polaroid:hover {
+      animation-play-state: paused;
+      z-index: 30;
+    }
+
+    .hanging-polaroid-frame {
+      background: #fffdf9;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+    }
+
+    .hanging-polaroid:hover .hanging-polaroid-frame {
+      transform: scale(1.06);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58), 0 0 24px rgba(245, 200, 107, 0.35);
+    }
+
+    .clothespin {
+      width: 14px;
+      height: 34px;
+      background: linear-gradient(90deg, #92400e 0%, #eab308 35%, #ca8a04 68%, #78350f 100%);
+      border-radius: 3px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      position: relative;
+    }
+
+    .clothespin::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 13px;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 3px;
+      background: linear-gradient(180deg, #f1f5f9 0%, #64748b 100%);
+      border-radius: 1px;
+    }
+
+    /* Stage 6: 3D Envelope */
+    .envelope-wrap {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.72s var(--ease-smooth);
+    }
+
+    .envelope-wrap.opened .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(245, 200, 107, 0.6); }
+      50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 12px rgba(245, 200, 107, 0); }
+    }
+
+    .wax-seal {
+      animation: sealPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: #e85d75;
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.75s step-end infinite;
+    }
+
+    /* Scrollbars inside modal/cards */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(245, 200, 107, 0.45);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Stars & Confetti Overlay Canvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Subtle Top Controls -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-3 sm:px-5 pointer-events-none" style="padding-top: calc(var(--safe-top) + 0.75rem);">
+    <button id="btnTopReplay" type="button" class="pointer-events-auto bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/15 text-amber-100 text-xs font-medium px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+      <span>↻</span>
+      <span class="hidden sm:inline">Replay</span>
+    </button>
+
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <button id="btnMute" type="button" aria-label="Toggle Sound" class="bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/20 text-white p-2 rounded-full shadow-lg transition">
+        <span id="muteIcon" class="block w-4 h-4 leading-4 text-center text-sm">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hidden YouTube IFrame Background Music Container -->
+  <div id="ytMusicHost" class="fixed w-px h-px overflow-hidden opacity-0 pointer-events-none -z-50" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <!-- Bottom 7-Dot Progress Indicator -->
+  <nav aria-label="Stages" class="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center pointer-events-none" style="padding-bottom: calc(var(--safe-bottom) + 0.85rem);">
+    <div id="progressDots" class="pointer-events-auto flex items-center gap-2 bg-black/30 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full shadow-lg"></div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 z-50 bg-slate-950/95 border border-amber-300/40 text-amber-200 px-4 py-2 rounded-full text-xs sm:text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300" style="top: calc(var(--safe-top) + 4rem);"></div>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 1: CUPID'S BOW & FLOATING PINK 3D HEART             -->
+  <!-- ========================================================= -->
+  <section id="stage1" class="stage active bg-plum-stage">
+    <div class="absolute inset-0 pointer-events-none flex flex-col items-center justify-start pt-20 sm:pt-24 px-4 text-center">
+      <p class="text-amber-300/90 text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold mb-1">A Little Surprise</p>
+      <h1 class="font-display font-bold hero-title text-white drop-shadow-lg">Shoot the Heart</h1>
+      <p id="bowHint" class="text-pink-100/80 body-fluid mt-1.5">Pull back Cupid's bow &amp; release toward the heart 💘</p>
+    </div>
+
+    <!-- Floating glossy 3D pink heart target -->
+    <div id="targetHeart" class="heart-target absolute top-[28%] sm:top-[30%] right-[16%] sm:right-[22%] w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center pointer-events-none z-10">
+      <svg viewBox="0 0 120 110" class="w-full h-full">
+        <defs>
+          <radialGradient id="heart3dGrad" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ffd1e3" />
+            <stop offset="38%" stop-color="#ff6b9d" />
+            <stop offset="78%" stop-color="#d91b5c" />
+            <stop offset="100%" stop-color="#881337" />
+          </radialGradient>
+        </defs>
+        <path d="M60 100 C20 72 6 46 6 28 C6 12 19 2 34 2 C46 2 55 9 60 18 C65 9 74 2 86 2 C101 2 114 12 114 28 C114 46 100 72 60 100 Z" fill="url(#heart3dGrad)" />
+        <ellipse cx="36" cy="24" rx="12" ry="6" transform="rotate(-28 36 24)" fill="rgba(255,255,255,0.52)" />
+      </svg>
+    </div>
+
+    <!-- Interactive Cupid Bow Canvas -->
+    <canvas id="cupidCanvas" class="absolute inset-0 w-full h-full z-20" style="touch-action: none;"></canvas>
+
+    <!-- Accessible fallback button for quick skip -->
+    <button id="btnStage1Skip" type="button" class="absolute bottom-16 z-30 text-xs text-pink-100/65 hover:text-amber-200 underline underline-offset-4 transition">
+      Tap here if you want to skip straight to the wish
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 2: CRIMSON SPLASH & HEART-LEAF GROWING TREE         -->
+  <!-- ========================================================= -->
+  <section id="stage2" class="stage bg-crimson-stage">
+    <!-- Brief golden splash overlay -->
+    <div id="stage2Splash" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-crimson-stage px-6 text-center transition-opacity duration-700">
+      <p class="font-script text-amber-300 text-3xl sm:text-4xl mb-2">make a wish...</p>
+      <h2 class="font-display font-bold hero-title text-white golden-glow">Happy Birthday</h2>
+    </div>
+
+    <!-- Growing heart-leaf tree canvas -->
+    <canvas id="treeCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+
+    <!-- Recipient Greeting -->
+    <div id="treeGreeting" class="relative z-20 w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-6 px-4 sm:px-8 mt-auto md:mt-0 pb-6 md:pb-0 opacity-0 transition-all duration-700">
+      <div class="text-center md:text-left max-w-md bg-black/25 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-7 shadow-2xl">
+        <p class="text-amber-300 text-xs uppercase tracking-[0.22em] font-semibold mb-1">Celebrating You</p>
+        <h2 class="font-display font-bold section-title text-white mb-2">
+          Happy Birthday,<br>
+          <span id="treeName" class="text-amber-300">Apeksha</span>!
+        </h2>
+        <p class="text-pink-100/90 body-fluid mb-4">
+          Wishing you a radiant <span id="treeAge" class="font-bold text-amber-200">21</span>st year filled with laughter, love, and unforgettable moments.
+        </p>
+        <button id="btnTreeNext" type="button" class="btn-gold px-6 py-2.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+          <span>Bake Your Cake</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 3: BAKING THE BIRTHDAY CAKE                         -->
+  <!-- ========================================================= -->
+  <section id="stage3" class="stage bg-plum-stage text-center">
+    <p class="text-amber-300 text-xs uppercase tracking-[0.22em] font-semibold mb-1">First things first</p>
+    <h2 id="cakeHeading" class="font-display font-bold section-title text-white mb-1">Baking something sweet...</h2>
+    <p class="text-pink-100/75 text-xs sm:text-sm mb-6">Watch every layer come together ✨</p>
+
+    <!-- Multi-layered SVG Cake -->
+    <div class="relative w-64 sm:w-72 h-60 sm:h-64 flex items-end justify-center mb-6">
+      <svg viewBox="0 0 260 220" class="w-full h-full overflow-visible">
+        <!-- Candle & flickering flame -->
+        <g id="cakeCandle" class="cake-part">
+          <rect x="123" y="42" width="14" height="36" rx="4" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5" />
+          <line x1="123" y1="54" x2="137" y2="50" stroke="#ff6b9d" stroke-width="3" />
+          <line x1="123" y1="66" x2="137" y2="62" stroke="#ff6b9d" stroke-width="3" />
+          <line x1="130" y1="36" x2="130" y2="43" stroke="#1f2937" stroke-width="2" />
+          <g class="candle-flame">
+            <path d="M130 12 C140 24 140 34 130 38 C120 34 120 24 130 12 Z" fill="#fbbf24" />
+            <path d="M130 20 C135 27 135 33 130 36 C125 33 125 27 130 20 Z" fill="#fff7ed" />
+          </g>
+        </g>
+
+        <!-- Dripping icing & sprinkles -->
+        <g id="cakeIcing" class="cake-part">
+          <path d="M58 92 Q58 76 130 76 Q202 76 202 92 L202 104 Q194 114 186 104 Q178 122 170 104 Q158 116 146 104 Q134 124 122 104 Q110 116 98 104 Q86 122 74 104 Q66 114 58 104 Z" fill="#fff1f2" />
+          <circle cx="88" cy="88" r="3" fill="#ff6b9d" />
+          <circle cx="116" cy="85" r="3" fill="#f5c86b" />
+          <circle cx="144" cy="89" r="3" fill="#38bdf8" />
+          <circle cx="172" cy="86" r="3" fill="#c084fc" />
+          <circle cx="130" cy="95" r="3" fill="#34d399" />
+          <circle cx="102" cy="94" r="2.5" fill="#fb923c" />
+          <circle cx="158" cy="95" r="2.5" fill="#fb7185" />
+        </g>
+
+        <!-- Top chocolate layer -->
+        <g id="cakeLayer3" class="cake-part">
+          <rect x="62" y="92" width="136" height="28" rx="8" fill="#5c2c24" />
+        </g>
+
+        <!-- Middle vanilla cream layer -->
+        <g id="cakeLayer2" class="cake-part">
+          <rect x="52" y="118" width="156" height="28" rx="8" fill="#fde6d2" />
+          <rect x="52" y="128" width="156" height="8" fill="#f59e0b" opacity="0.25" />
+        </g>
+
+        <!-- Bottom rich chocolate layer -->
+        <g id="cakeLayer1" class="cake-part">
+          <rect x="40" y="144" width="180" height="36" rx="10" fill="#431c18" />
+        </g>
+
+        <!-- Cake plate -->
+        <g id="cakePlate" class="cake-part">
+          <ellipse cx="130" cy="184" rx="112" ry="14" fill="#f5c86b" opacity="0.95" />
+          <ellipse cx="130" cy="181" rx="98" ry="9" fill="#fef3c7" opacity="0.85" />
+        </g>
+      </svg>
+    </div>
+
+    <div id="cakeNextWrap" class="opacity-0 transition-opacity duration-500">
+      <button id="btnCakeNext" type="button" class="btn-gold px-7 py-2.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+        <span>Pop the Balloons</span>
+        <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 4: POP THE BALLOONS (5 REASONS)                     -->
+  <!-- ========================================================= -->
+  <section id="stage4" class="stage bg-plum-stage text-center">
+    <p class="text-amber-300 text-xs uppercase tracking-[0.22em] font-semibold mb-1">Tap each balloon</p>
+    <h2 class="font-display font-bold section-title text-white mb-1">5 Reasons You're Amazing</h2>
+    <p id="balloonStatus" class="text-pink-100/75 text-xs sm:text-sm mb-4">Popped 0 of 5 🎈</p>
+
+    <!-- Balloons row -->
+    <div id="balloonsRow" class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-5 max-w-2xl"></div>
+
+    <!-- Revealed reason cards -->
+    <div id="reasonsList" class="w-full max-w-xl max-h-[34dvh] overflow-y-auto custom-scroll flex flex-col gap-2 px-2 mb-5"></div>
+
+    <button id="btnBalloonsNext" type="button" class="btn-gold px-7 py-2.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+      <span>Memory Timeline</span>
+      <span>→</span>
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 5: 40-PHOTO HANGING POLAROID ROPE TIMELINE          -->
+  <!-- ========================================================= -->
+  <section id="stage5" class="stage bg-plum-stage text-center !px-0">
+    <div class="w-full h-full flex flex-col items-center justify-between py-1">
+      <div class="px-4 w-full max-w-4xl flex flex-col items-center shrink-0">
+        <h2 class="font-display font-bold section-title text-white mb-0.5">A walk down memory lane</h2>
+        <p class="text-pink-100/80 italic text-xs sm:text-sm mb-2">
+          40 Polaroids hanging on a rope — drag, swipe, or tap any photo to zoom ✨
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span id="ropeCounter" class="bg-black/35 backdrop-blur-md border border-amber-300/35 text-amber-200 text-xs font-semibold px-3 py-1.5 rounded-full">
+            01 / 40
+          </span>
+          <label class="bg-amber-300/20 hover:bg-amber-300/35 border border-amber-300/50 text-amber-200 text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-pointer inline-flex items-center gap-1.5 transition">
+            <span>📁 Bulk Upload Photos (up to 40)</span>
+            <input id="stage5BulkInput" type="file" accept="image/*" multiple class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Horizontal Hanging Rope Viewport -->
+      <div class="relative w-full flex-1 flex items-center min-h-[290px] sm:min-h-[340px] my-1">
+        <button id="btnRopeLeft" type="button" aria-label="Scroll Left" class="hidden sm:flex absolute left-3 z-40 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white items-center justify-center text-xl shadow-xl backdrop-blur-md transition">‹</button>
+        <button id="btnRopeRight" type="button" aria-label="Scroll Right" class="hidden sm:flex absolute right-3 z-40 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white items-center justify-center text-xl shadow-xl backdrop-blur-md transition">›</button>
+
+        <div id="ropeViewport" class="rope-scroll-viewport w-full h-full flex items-center">
+          <div id="ropeTrack" class="relative h-[290px] sm:h-[330px] shrink-0">
+            <svg id="ropeSvg" class="absolute top-0 left-0 h-[120px] pointer-events-none z-10 overflow-visible"></svg>
+            <div id="ropeItems" class="relative w-full h-full z-20"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full max-w-md px-5 flex flex-col items-center gap-3 shrink-0">
+        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+          <div id="ropeProgressBar" class="h-full bg-gradient-to-r from-amber-300 via-pink-400 to-amber-300 rounded-full transition-all duration-150" style="width: 5%;"></div>
+        </div>
+        <button id="btnRopeNext" type="button" class="btn-gold px-7 py-2.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+          <span>Open Your Letter</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 6: 3D ENVELOPE & TYPEWRITER LETTER                  -->
+  <!-- ========================================================= -->
+  <section id="stage6" class="stage bg-plum-stage text-center">
+    <div id="envHeader" class="mb-6">
+      <p class="text-amber-300 text-xs uppercase tracking-[0.22em] font-semibold mb-1">One Last Thing</p>
+      <h2 class="font-display font-bold section-title text-white">A Letter For You 💌</h2>
+      <p class="text-pink-100/75 text-xs sm:text-sm mt-1">Tap the golden wax seal to open</p>
+    </div>
+
+    <!-- 3D Golden Envelope -->
+    <div id="envelopeWrap" class="envelope-wrap relative w-[290px] sm:w-[340px] h-[190px] sm:h-[215px]">
+      <!-- Envelope back -->
+      <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-2xl border border-amber-100/50"></div>
+      <!-- Envelope side folds -->
+      <svg viewBox="0 0 340 215" class="absolute inset-0 w-full h-full rounded-xl pointer-events-none">
+        <polygon points="0,0 170,115 0,215" fill="rgba(180, 83, 9, 0.28)" />
+        <polygon points="340,0 170,115 340,215" fill="rgba(180, 83, 9, 0.28)" />
+        <polygon points="0,215 170,108 340,215" fill="rgba(254, 243, 199, 0.35)" />
+      </svg>
+      <!-- Top flap -->
+      <div class="envelope-flap absolute top-0 left-0 right-0 h-[56%] z-20 pointer-events-none">
+        <svg viewBox="0 0 340 120" class="w-full h-full drop-shadow-md">
+          <polygon points="0,0 340,0 170,116" fill="#f5c86b" />
+          <polygon points="0,0 340,0 170,116" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+        </svg>
+      </div>
+      <!-- Wax seal button -->
+      <button id="btnWaxSeal" type="button" aria-label="Open Letter" class="wax-seal absolute left-1/2 top-[52%] z-30 w-14 h-14 rounded-full bg-gradient-to-br from-rose-500 to-rose-800 border-2 border-amber-200 text-amber-100 text-2xl flex items-center justify-center shadow-xl">
+        ♥
+      </button>
+    </div>
+
+    <!-- Typewriter Letter Paper Card -->
+    <div id="letterCard" class="hidden w-full max-w-xl bg-[#fffaf0] text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-200/70 text-left">
+      <div class="max-h-[46dvh] overflow-y-auto custom-scroll pr-1">
+        <p id="letterOutput" class="whitespace-pre-line font-display text-sm sm:text-base leading-relaxed text-stone-800"></p>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button id="btnLetterNext" type="button" class="btn-gold px-6 py-2.5 rounded-full text-sm inline-flex items-center gap-2">
+          <span>Grand Finale</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 7: GRAND FINALE                                     -->
+  <!-- ========================================================= -->
+  <section id="stage7" class="stage bg-crimson-stage text-center">
+    <div class="text-6xl sm:text-7xl mb-3">🎉</div>
+    <p class="text-amber-300 text-xs sm:text-sm uppercase tracking-[0.24em] font-semibold mb-1">Cheers To You</p>
+    <h2 class="font-display font-bold hero-title text-white golden-glow mb-3">
+      Happy Birthday, <span id="finaleName">Apeksha</span>!
+    </h2>
+    <p class="text-pink-100/90 body-fluid max-w-md mb-7">
+      May every wish you made today turn into a beautiful memory this year. 💖
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button id="btnFinaleBurst" type="button" class="btn-gold px-6 py-3 rounded-full text-sm sm:text-base">
+        Burst Confetti ✨
+      </button>
+      <button id="btnFinaleReplay" type="button" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-6 py-3 rounded-full text-sm sm:text-base transition">
+        Replay Experience ↻
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FULL-SCREEN POLAROID LIGHTBOX MODAL                       -->
+  <!-- ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-xl hidden items-center justify-center p-4">
+    <button id="btnLightboxClose" type="button" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg flex items-center justify-center transition">✕</button>
+    <button id="btnLightboxPrev" type="button" aria-label="Previous" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center transition">‹</button>
+    <button id="btnLightboxNext" type="button" aria-label="Next" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center transition">›</button>
+
+    <div class="flex flex-col items-center max-w-sm w-full">
+      <div class="bg-[#fffdf9] p-3.5 pb-6 rounded-2xl shadow-2xl w-full">
+        <div class="w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-slate-900 relative">
+          <img id="lightboxImg" src="" alt="Polaroid Zoom" class="w-full h-full object-cover" />
+          <span id="lightboxBadge" class="absolute top-2.5 left-2.5 bg-black/60 text-amber-200 text-xs font-bold px-2.5 py-1 rounded-full">#01 / 40</span>
+        </div>
+        <p id="lightboxCaption" class="font-script text-stone-800 text-2xl text-center mt-3 leading-tight"></p>
+        <p id="lightboxDate" class="text-stone-400 text-[11px] uppercase tracking-widest text-center mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 0. 40-PHOTO HANGING POLAROID ROPE TIMELINE DATA
+     *    Replace `src` with your own image URL or relative filename (e.g. "1.jpg").
+     *    Empty `src` automatically uses an instant SVG data-URI illustrated card.
+     * =========================================================================
+     */
+    const MEMORY_PHOTOS = (function buildMemorySlots() {
+      const captions = [
+        "Where our story sparked",
+        "Laughing until we cried",
+        "Golden hours with you",
+        "A moment I will always keep",
+        "Your smile lights the room",
+        "Little adventures, big love",
+        "Forever grateful for you",
+        "You and me, always",
+        "Pure happiness captured",
+        "One of my favorites"
+      ];
+      const list = [];
+      for (let i = 0; i < 40; i++) {
+        const num = String(i + 1).padStart(2, "0");
+        list.push({
+          src: "",
+          caption: captions[i % captions.length] + " ✨",
+          date: "Memory #" + num
+        });
+      }
+      return list;
+    })();
+
+    /**
+     * =========================================================================
+     * 1. GLOBAL STATE & CONFIG
+     * =========================================================================
+     */
+    const STAGES = ["stage1", "stage2", "stage3", "stage4", "stage5", "stage6", "stage7"];
+    let currentStage = "stage1";
+    let stageTimers = [];
+    let lastFrameTime = 0;
+
+    const config = {
+      name: "Apeksha",
+      age: "21",
+      reasons: [
+        "You remember the little things others forget",
+        "My worst days instantly get better when you call",
+        "Your laugh is genuinely my favorite sound",
+        "The world is so much kinder with you in it",
+        "You believed in me even when I doubted myself"
+      ],
+      letter: "Dear Apeksha,\n\nI keep thinking about how lucky I am to have you in my life. Thank you for every laugh, every quiet moment, and every time you stood by me. This year, I hope life is gentle, bright, and full of everything your heart wishes for.\n\nWith all my love,\nForever cheering for you ✨"
+    };
+
+    function clearTimers() {
+      while (stageTimers.length > 0) {
+        clearTimeout(stageTimers.pop());
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      setTimeout(function () {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2500);
+    }
+
+    /**
+     * =========================================================================
+     * 2. YOUTUBE BACKGROUND MUSIC CONTROLLER (Sudh Budh khoyi - Twin Strings)
+     *    & SYNTHESIZED WEB AUDIO FALLBACK
+     * =========================================================================
+     */
+    const YT_MUSIC_VIDEO_ID = "PUHbKn72Azc";
+
+    const ytMusic = {
+      player: null,
+      ready: false,
+      unlocked: false,
+      muted: false,
+      pendingPlay: true,
+
+      init: function () {
+        if (this.player || typeof YT === "undefined" || !YT.Player) return;
+        const self = this;
+        this.player = new YT.Player("ytPlayer", {
+          height: "1",
+          width: "1",
+          videoId: YT_MUSIC_VIDEO_ID,
+          playerVars: {
+            autoplay: 1,
+            loop: 1,
+            playlist: YT_MUSIC_VIDEO_ID,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+            iv_load_policy: 3
+          },
+          events: {
+            onReady: function (event) {
+              self.ready = true;
+              try {
+                event.target.setVolume(65);
+                if (self.muted) {
+                  event.target.mute();
+                } else {
+                  event.target.unMute();
+                }
+                event.target.playVideo();
+              } catch (e) {}
+            },
+            onStateChange: function (event) {
+              if (event.data === YT.PlayerState.ENDED) {
+                try {
+                  event.target.seekTo(0, true);
+                  event.target.playVideo();
+                } catch (e) {}
+              } else if (event.data === YT.PlayerState.PLAYING) {
+                self.unlocked = true;
+                self.pendingPlay = false;
+              }
+            }
+          }
+        });
+      },
+
+      unlockAndPlay: function () {
+        this.pendingPlay = true;
+        if (!this.ready || !this.player) {
+          this.init();
+          return;
+        }
+        try {
+          if (this.muted) {
+            this.player.mute();
+          } else {
+            this.player.unMute();
+            this.player.setVolume(65);
+          }
+          this.player.playVideo();
+          this.unlocked = true;
+        } catch (e) {}
+      },
+
+      setMuted: function (muteState) {
+        this.muted = Boolean(muteState);
+        const icon = document.getElementById("muteIcon");
+        if (icon) icon.textContent = this.muted ? "🔇" : "🔊";
+        if (this.ready && this.player) {
+          try {
+            if (this.muted) {
+              this.player.mute();
+            } else {
+              this.player.unMute();
+              this.player.setVolume(65);
+              this.player.playVideo();
+            }
+          } catch (e) {}
+        }
+      },
+
+      toggleMute: function () {
+        this.setMuted(!this.muted);
+        if (!this.muted) this.unlockAndPlay();
+      }
+    };
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytMusic.init();
+    };
+
+    (function loadYouTubeIframeAPI() {
+      if (window.YT && window.YT.Player) {
+        ytMusic.init();
+        return;
+      }
+      if (document.getElementById("ytIframeApiScript")) return;
+      const tag = document.createElement("script");
+      tag.id = "ytIframeApiScript";
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      const firstScript = document.getElementsByTagName("script")[0];
+      if (firstScript && firstScript.parentNode) {
+        firstScript.parentNode.insertBefore(tag, firstScript);
+      } else {
+        document.head.appendChild(tag);
+      }
+    })();
+
+    const sound = {
+      ctx: null,
+      get muted() {
+        return ytMusic.muted;
+      },
+      init: function () {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(function () {});
+        }
+      },
+      tone: function (freq, type, dur, vol, delay) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const start = this.ctx.currentTime + (delay || 0);
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.08, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + (dur || 0.25));
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + (dur || 0.25) + 0.02);
+      },
+      chime: function () {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        for (let i = 0; i < notes.length; i++) {
+          this.tone(notes[i], "sine", 0.42, 0.08, i * 0.07);
+        }
+      },
+      pop: function () {
+        this.tone(360, "triangle", 0.1, 0.14, 0);
+        this.tone(860, "sine", 0.16, 0.06, 0.03);
+      },
+      toggleMute: function () {
+        ytMusic.toggleMute();
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. HIGH-DPI CANVAS HELPER & GLOBAL FX (STARS + CONFETTI)
+     * =========================================================================
+     */
+    function sizeCanvasHiDPI(canvas, ctx) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: w, h: h };
+    }
+
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let fxW = window.innerWidth;
+    let fxH = window.innerHeight;
+    let stars = [];
+    let particles = [];
+
+    function initFx() {
+      const s = sizeCanvasHiDPI(fxCanvas, fxCtx);
+      fxW = s.w;
+      fxH = s.h;
+      stars = [];
+      const count = Math.min(60, Math.floor((fxW * fxH) / 17000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * fxW,
+          y: Math.random() * fxH,
+          r: Math.random() * 1.8 + 0.6,
+          vy: -(Math.random() * 14 + 4),
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawMiniHeart(ctx, x, y, size, color, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((rot * Math.PI) / 180);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size * 0.55;
+      ctx.moveTo(0, s);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.2, -s * 0.7, -s * 1.3, 0, -s * 0.4);
+      ctx.bezierCurveTo(s * 0.7, -s * 1.3, s * 1.4, -s * 0.2, 0, s);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function spawnBurst(x, y, count, heartsOnly) {
+      const palette = ["#f5c86b", "#ff6b9d", "#fda4af", "#fde68a", "#38bdf8", "#c084fc", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 340 + 120;
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 120,
+          size: Math.random() * 7 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 420,
+          life: 1,
+          decay: Math.random() * 0.7 + 0.5,
+          isHeart: heartsOnly || Math.random() < 0.28
+        });
+      }
+    }
+
+    function updateFx(dt, nowSec) {
+      fxCtx.clearRect(0, 0, fxW, fxH);
+
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        st.y += st.vy * dt;
+        if (st.y < -6) st.y = fxH + 6;
+        const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(nowSec * 2 + st.phase));
+        fxCtx.fillStyle = "rgba(255, 240, 210, " + a.toFixed(3) + ")";
+        fxCtx.beginPath();
+        fxCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 460 * dt;
+        p.rot += p.vRot * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        if (p.isHeart) {
+          drawMiniHeart(fxCtx, p.x, p.y, p.size * 1.2, p.color, p.rot);
+        } else {
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate((p.rot * Math.PI) / 180);
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          fxCtx.restore();
+        }
+      }
+      fxCtx.globalAlpha = 1;
+    }
+
+    /**
+     * =========================================================================
+     * 4. SVG DATA-URI PLACEHOLDER GENERATOR FOR 40 POLAROIDS
+     * =========================================================================
+     */
+    function makePolaroidSvg(index) {
+      const palettes = [
+        ["#ff6b9d", "#c026d3", "#4c0519"],
+        ["#f5c86b", "#f97316", "#78350f"],
+        ["#a78bfa", "#7c3aed", "#2e1065"],
+        ["#38bdf8", "#6366f1", "#1e1b4b"],
+        ["#fb7185", "#e11d48", "#4c0519"]
+      ];
+      const emojis = ["💖", "✨", "🌸", "📸", "🥂", "🌙", "💐", "🎈", "💛", "⭐"];
+      const p = palettes[index % palettes.length];
+      const em = emojis[index % emojis.length];
+      const num = String(index + 1).padStart(2, "0");
+      const svg =
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 250'>" +
+        "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
+        "<stop offset='0%' stop-color='" + p[0] + "'/>" +
+        "<stop offset='55%' stop-color='" + p[1] + "'/>" +
+        "<stop offset='100%' stop-color='" + p[2] + "'/>" +
+        "</linearGradient></defs>" +
+        "<rect width='240' height='250' fill='url(#g)'/>" +
+        "<circle cx='195' cy='50' r='44' fill='rgba(255,255,255,0.16)'/>" +
+        "<circle cx='45' cy='210' r='54' fill='rgba(255,255,255,0.12)'/>" +
+        "<text x='120' y='122' text-anchor='middle' font-size='54'>" + em + "</text>" +
+        "<text x='120' y='170' text-anchor='middle' font-family='Georgia, serif' font-size='22' font-weight='bold' fill='rgba(255,255,255,0.92)'>#" + num + "</text>" +
+        "<text x='120' y='195' text-anchor='middle' font-family='sans-serif' font-size='10' fill='rgba(255,255,255,0.8)' letter-spacing='2'>TAP TO UPLOAD</text>" +
+        "</svg>";
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /**
+     * =========================================================================
+     * 5. NAVIGATION & PROGRESS DOTS
+     * =========================================================================
+     */
+    function applyConfig() {
+      document.getElementById("treeName").textContent = config.name;
+      document.getElementById("treeAge").textContent = config.age;
+      document.getElementById("finaleName").textContent = config.name;
+    }
+
+    function renderDots() {
+      const wrap = document.getElementById("progressDots");
+      wrap.innerHTML = "";
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = STAGES[i];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Go to stage " + (i + 1));
+        btn.className = "h-2 rounded-full transition-all duration-300 " +
+          (currentStage === st ? "bg-amber-300 w-6" : "bg-white/35 hover:bg-white/75 w-2");
+        btn.addEventListener("click", function () {
+          goToStage(st);
+        });
+        wrap.appendChild(btn);
+      }
+    }
+
+    function goToStage(id) {
+      clearTimers();
+      currentStage = id;
+      const all = document.querySelectorAll(".stage");
+      for (let i = 0; i < all.length; i++) {
+        all[i].classList.remove("active");
+      }
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      renderDots();
+
+      if (id === "stage1") initStage1();
+      if (id === "stage2") initStage2();
+      if (id === "stage3") initStage3();
+      if (id === "stage4") initStage4();
+      if (id === "stage5") initStage5();
+      if (id === "stage6") initStage6();
+      if (id === "stage7") initStage7();
+    }
+
+    /**
+     * =========================================================================
+     * 6. STAGE 1: CUPID'S BOW & HEART (UNIFIED POINTER EVENTS)
+     * =========================================================================
+     */
+    const cupidCanvas = document.getElementById("cupidCanvas");
+    const cupidCtx = cupidCanvas.getContext("2d");
+    let cW = window.innerWidth;
+    let cH = window.innerHeight;
+    const bow = {
+      ax: 0, ay: 0, px: 0, py: 0,
+      dragging: false, pointerId: null,
+      flying: false, hit: false,
+      x: 0, y: 0, vx: 0, vy: 0, angle: -0.6
+    };
+
+    function getTargetHeart() {
+      const r = document.getElementById("targetHeart").getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, rad: Math.max(44, r.width * 0.48) };
+    }
+
+    function initStage1() {
+      const s = sizeCanvasHiDPI(cupidCanvas, cupidCtx);
+      cW = s.w;
+      cH = s.h;
+      bow.ax = cW < 640 ? cW * 0.25 : cW * 0.22;
+      bow.ay = cH * 0.72;
+      bow.px = bow.ax;
+      bow.py = bow.ay;
+      bow.x = bow.ax;
+      bow.y = bow.ay;
+      bow.dragging = false;
+      bow.flying = false;
+      bow.hit = false;
+      const t = getTargetHeart();
+      bow.angle = Math.atan2(t.y - bow.ay, t.x - bow.ax);
+      document.getElementById("bowHint").style.opacity = "1";
+    }
+
+    cupidCanvas.addEventListener("pointerdown", function (e) {
+      if (currentStage !== "stage1" || bow.flying || bow.hit) return;
+      sound.init();
+      const d = Math.hypot(e.clientX - bow.ax, e.clientY - bow.ay);
+      if (d < 170) {
+        bow.dragging = true;
+        bow.pointerId = e.pointerId;
+        cupidCanvas.setPointerCapture(e.pointerId);
+        updatePull(e.clientX, e.clientY);
+      }
+    });
+
+    cupidCanvas.addEventListener("pointermove", function (e) {
+      if (!bow.dragging || e.pointerId !== bow.pointerId) return;
+      updatePull(e.clientX, e.clientY);
+    });
+
+    function releaseBow(e) {
+      if (!bow.dragging || e.pointerId !== bow.pointerId) return;
+      bow.dragging = false;
+      bow.pointerId = null;
+      const dx = bow.ax - bow.px;
+      const dy = bow.ay - bow.py;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 20) {
+        const t = getTargetHeart();
+        const direct = Math.atan2(dy, dx);
+        const ideal = Math.atan2(t.y - bow.ay, t.x - bow.ax);
+        // Gentle Cupid assist toward the heart
+        const finalAngle = Math.abs(direct - ideal) < 0.9 ? direct * 0.35 + ideal * 0.65 : direct;
+        const speed = Math.min(1150, Math.max(760, dist * 10));
+        bow.vx = Math.cos(finalAngle) * speed;
+        bow.vy = Math.sin(finalAngle) * speed;
+        bow.angle = finalAngle;
+        bow.x = bow.ax;
+        bow.y = bow.ay;
+        bow.flying = true;
+        document.getElementById("bowHint").style.opacity = "0.25";
+        sound.tone(320, "triangle", 0.16, 0.12, 0);
+      } else {
+        bow.px = bow.ax;
+        bow.py = bow.ay;
+      }
+    }
+
+    cupidCanvas.addEventListener("pointerup", releaseBow);
+    cupidCanvas.addEventListener("pointercancel", releaseBow);
+
+    function updatePull(cx, cy) {
+      const dx = cx - bow.ax;
+      const dy = cy - bow.ay;
+      const dist = Math.hypot(dx, dy);
+      const maxPull = 115;
+      if (dist > maxPull) {
+        bow.px = bow.ax + (dx / dist) * maxPull;
+        bow.py = bow.ay + (dy / dist) * maxPull;
+      } else {
+        bow.px = cx;
+        bow.py = cy;
+      }
+      const adx = bow.ax - bow.px;
+      const ady = bow.ay - bow.py;
+      if (Math.hypot(adx, ady) > 8) bow.angle = Math.atan2(ady, adx);
+    }
+
+    function updateStage1(dt) {
+      cupidCtx.clearRect(0, 0, cW, cH);
+      const t = getTargetHeart();
+
+      // Dotted guide line
+      cupidCtx.save();
+      cupidCtx.setLineDash([6, 9]);
+      cupidCtx.strokeStyle = "rgba(245, 200, 107, 0.32)";
+      cupidCtx.lineWidth = 2;
+      cupidCtx.beginPath();
+      cupidCtx.moveTo(bow.ax, bow.ay);
+      cupidCtx.lineTo(t.x, t.y);
+      cupidCtx.stroke();
+      cupidCtx.restore();
+
+      if (bow.flying && !bow.hit) {
+        bow.x += bow.vx * dt;
+        bow.y += bow.vy * dt;
+        bow.vy += 190 * dt;
+        bow.angle = Math.atan2(bow.vy, bow.vx);
+
+        if (Math.hypot(bow.x - t.x, bow.y - t.y) < t.rad) {
+          bow.hit = true;
+          bow.flying = false;
+          sound.chime();
+          spawnBurst(t.x, t.y, 70, true);
+          stageTimers.push(setTimeout(function () {
+            goToStage("stage2");
+          }, 680));
+        } else if (bow.x < -80 || bow.x > cW + 80 || bow.y < -80 || bow.y > cH + 80) {
+          bow.flying = false;
+          bow.px = bow.ax;
+          bow.py = bow.ay;
+        }
+      }
+
+      // Draw bow
+      const pullBack = bow.dragging ? -Math.min(68, Math.hypot(bow.ax - bow.px, bow.ay - bow.py) * 0.65) : -14;
+      cupidCtx.save();
+      cupidCtx.translate(bow.ax, bow.ay);
+      cupidCtx.rotate(bow.angle);
+      cupidCtx.strokeStyle = "#f5c86b";
+      cupidCtx.lineWidth = 6;
+      cupidCtx.lineCap = "round";
+      cupidCtx.beginPath();
+      cupidCtx.moveTo(-12, -56);
+      cupidCtx.quadraticCurveTo(30, 0, -12, 56);
+      cupidCtx.stroke();
+      cupidCtx.strokeStyle = "rgba(255, 240, 246, 0.85)";
+      cupidCtx.lineWidth = 2;
+      cupidCtx.beginPath();
+      cupidCtx.moveTo(-12, -56);
+      cupidCtx.lineTo(pullBack, 0);
+      cupidCtx.lineTo(-12, 56);
+      cupidCtx.stroke();
+      cupidCtx.restore();
+
+      // Draw arrow
+      if (!bow.hit) {
+        const ax = bow.flying ? bow.x : bow.ax + Math.cos(bow.angle) * (pullBack + 24);
+        const ay = bow.flying ? bow.y : bow.ay + Math.sin(bow.angle) * (pullBack + 24);
+        cupidCtx.save();
+        cupidCtx.translate(ax, ay);
+        cupidCtx.rotate(bow.angle);
+        cupidCtx.strokeStyle = "#fde68a";
+        cupidCtx.lineWidth = 3;
+        cupidCtx.beginPath();
+        cupidCtx.moveTo(-34, 0);
+        cupidCtx.lineTo(26, 0);
+        cupidCtx.stroke();
+        cupidCtx.fillStyle = "#ff6b9d";
+        cupidCtx.beginPath();
+        cupidCtx.moveTo(38, 0);
+        cupidCtx.lineTo(22, -8);
+        cupidCtx.lineTo(26, 0);
+        cupidCtx.lineTo(22, 8);
+        cupidCtx.closePath();
+        cupidCtx.fill();
+        cupidCtx.restore();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. STAGE 2: CRIMSON SPLASH & HEART-LEAF GROWING TREE (~220 LEAVES)
+     * =========================================================================
+     */
+    const treeCanvas = document.getElementById("treeCanvas");
+    const treeCtx = treeCanvas.getContext("2d");
+    let tW = window.innerWidth;
+    let tH = window.innerHeight;
+    let treeLeaves = [];
+    let treeProgress = 0;
+
+    function initStage2() {
+      const s = sizeCanvasHiDPI(treeCanvas, treeCtx);
+      tW = s.w;
+      tH = s.h;
+      treeProgress = 0;
+      treeLeaves = [];
+
+      const splash = document.getElementById("stage2Splash");
+      const greet = document.getElementById("treeGreeting");
+      splash.style.opacity = "1";
+      splash.style.pointerEvents = "auto";
+      greet.style.opacity = "0";
+
+      const isMobile = tW < 768;
+      const cx = isMobile ? tW * 0.5 : tW * 0.68;
+      const cy = isMobile ? tH * 0.30 : tH * 0.44;
+      const scale = isMobile ? Math.min(tW * 0.02, 8.8) : Math.min(tW * 0.0135, 13);
+      const colors = ["#ff6b9d", "#fda4af", "#f5c86b", "#fde68a", "#fb7185", "#f9a8d4"];
+
+      for (let i = 0; i < 220; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = Math.pow(Math.random(), 0.5);
+        const hx = 16 * Math.pow(Math.sin(a), 3);
+        const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+        treeLeaves.push({
+          x: cx + hx * scale * r,
+          y: cy + hy * scale * r,
+          size: Math.random() * 7 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: (Math.random() - 0.5) * 45,
+          delay: 0.25 + Math.random() * 0.55,
+          s: 0,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      stageTimers.push(setTimeout(function () {
+        splash.style.opacity = "0";
+        splash.style.pointerEvents = "none";
+        greet.style.opacity = "1";
+      }, 1500));
+    }
+
+    function updateStage2(dt, nowSec) {
+      treeCtx.clearRect(0, 0, tW, tH);
+      treeProgress = Math.min(1, treeProgress + dt * 0.55);
+
+      const isMobile = tW < 768;
+      const cx = isMobile ? tW * 0.5 : tW * 0.68;
+      const cy = isMobile ? tH * 0.30 : tH * 0.44;
+
+      // Trunk
+      treeCtx.strokeStyle = "#4a2328";
+      treeCtx.lineWidth = 14;
+      treeCtx.lineCap = "round";
+      treeCtx.beginPath();
+      treeCtx.moveTo(cx, tH);
+      treeCtx.lineTo(cx, tH - (tH - cy) * 0.72 * Math.min(1, treeProgress * 1.4));
+      treeCtx.stroke();
+
+      for (let i = 0; i < treeLeaves.length; i++) {
+        const l = treeLeaves[i];
+        if (treeProgress > l.delay) l.s = Math.min(1, l.s + dt * 2.4);
+        if (l.s > 0) {
+          const sx = Math.sin(nowSec * 1.7 + l.phase) * 2.4;
+          const sy = Math.cos(nowSec * 1.3 + l.phase) * 1.6;
+          drawMiniHeart(treeCtx, l.x + sx, l.y + sy, l.size * l.s, l.color, l.rot + sx * 2);
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. STAGE 3: BAKING THE CAKE
+     * =========================================================================
+     */
+    function initStage3() {
+      const ids = ["cakePlate", "cakeLayer1", "cakeLayer2", "cakeLayer3", "cakeIcing", "cakeCandle"];
+      const heading = document.getElementById("cakeHeading");
+      const nextWrap = document.getElementById("cakeNextWrap");
+      heading.textContent = "Baking something sweet...";
+      nextWrap.classList.add("opacity-0");
+
+      for (let i = 0; i < ids.length; i++) {
+        document.getElementById(ids[i]).classList.remove("show");
+      }
+
+      for (let i = 0; i < ids.length; i++) {
+        (function (idx) {
+          stageTimers.push(setTimeout(function () {
+            document.getElementById(ids[idx]).classList.add("show");
+            if (idx === ids.length - 1) {
+              heading.textContent = "Make a wish! 🕯️";
+              sound.chime();
+              spawnBurst(window.innerWidth / 2, window.innerHeight * 0.42, 60, false);
+              nextWrap.classList.remove("opacity-0");
+            }
+          }, 380 + idx * 420));
+        })(i);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. STAGE 4: POP THE BALLOONS
+     * =========================================================================
+     */
+    function initStage4() {
+      const row = document.getElementById("balloonsRow");
+      const list = document.getElementById("reasonsList");
+      const status = document.getElementById("balloonStatus");
+      row.innerHTML = "";
+      list.innerHTML = "";
+      status.textContent = "Popped 0 of 5 🎈";
+
+      const colors = ["#ff6b9d", "#f5c86b", "#a78bfa", "#34d399", "#fb923c"];
+      let popped = 0;
+
+      for (let i = 0; i < 5; i++) {
+        (function (idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "balloon-btn flex flex-col items-center";
+          btn.style.animationDelay = (idx * 0.3) + "s";
+          btn.innerHTML =
+            "<svg viewBox='0 0 64 92' class='w-14 h-20 sm:w-16 sm:h-24 drop-shadow-xl'>" +
+            "<path d='M32 66 Q29 78 34 90' fill='none' stroke='rgba(255,255,255,0.45)' stroke-width='1.5'/>" +
+            "<ellipse cx='32' cy='34' rx='26' ry='31' fill='" + colors[idx] + "'/>" +
+            "<ellipse cx='22' cy='21' rx='5' ry='10' transform='rotate(-22 22 21)' fill='rgba(255,255,255,0.48)'/>" +
+            "</svg>";
+
+          btn.addEventListener("click", function () {
+            if (btn.classList.contains("popped")) return;
+            btn.classList.add("popped");
+            sound.pop();
+            const r = btn.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 26, false);
+            popped++;
+            status.textContent = "Popped " + popped + " of 5 🎈";
+
+            const card = document.createElement("div");
+            card.className = "bg-white/10 backdrop-blur-md border border-amber-300/30 rounded-2xl px-4 py-2.5 text-left";
+            card.innerHTML =
+              "<p class='text-[10px] font-bold uppercase tracking-widest text-amber-300'>Reason No. " + (idx + 1) + "</p>" +
+              "<p class='text-xs sm:text-sm text-white mt-0.5'>" + escapeHtml(config.reasons[idx] || "") + "</p>";
+            list.appendChild(card);
+            if (popped === 5) sound.chime();
+          });
+
+          row.appendChild(btn);
+        })(i);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. STAGE 5: 40-PHOTO HANGING POLAROID ROPE TIMELINE
+     * =========================================================================
+     */
+    const CARD_GAP = 195;
+    const ROPE_PAD = 110;
+    let ropeReady = false;
+    let ropeDragged = false;
+    let lightboxIdx = 0;
+
+    function ropeY(x) {
+      return 48 + Math.sin(x / 180) * 13 + Math.cos(x / 400) * 5;
+    }
+
+    function renderRope() {
+      const track = document.getElementById("ropeTrack");
+      const svg = document.getElementById("ropeSvg");
+      const items = document.getElementById("ropeItems");
+      const total = MEMORY_PHOTOS.length;
+      const width = ROPE_PAD * 2 + (total - 1) * CARD_GAP;
+
+      track.style.width = width + "px";
+      svg.setAttribute("width", String(width));
+      svg.setAttribute("viewBox", "0 0 " + width + " 120");
+
+      let d = "M 0 " + ropeY(0).toFixed(1);
+      for (let x = 20; x <= width; x += 20) {
+        d += " L " + x + " " + ropeY(x).toFixed(1);
+      }
+      svg.innerHTML =
+        "<path d='" + d + "' fill='none' stroke='rgba(0,0,0,0.4)' stroke-width='6' stroke-linecap='round' transform='translate(0,4)'/>" +
+        "<path d='" + d + "' fill='none' stroke='#b48352' stroke-width='4.5' stroke-linecap='round'/>" +
+        "<path d='" + d + "' fill='none' stroke='#f5c86b' stroke-width='1.5' stroke-dasharray='10 8' opacity='0.65'/>";
+
+      items.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        (function (idx) {
+          const p = MEMORY_PHOTOS[idx];
+          const x = ROPE_PAD + idx * CARD_GAP;
+          const y = ropeY(x);
+          const imgSrc = p.src ? p.src : makePolaroidSvg(idx);
+          const el = document.createElement("div");
+          el.className = "hanging-polaroid " + (idx % 2 === 0 ? "sway-a" : "sway-b") + " absolute flex flex-col items-center cursor-pointer";
+          el.style.left = x + "px";
+          el.style.top = (y - 12) + "px";
+          el.style.marginLeft = "-76px";
+          el.style.animationDelay = ((idx % 7) * 0.4).toFixed(2) + "s";
+
+          el.innerHTML =
+            "<div class='clothespin z-20 mb-[-10px]'></div>" +
+            "<div class='hanging-polaroid-frame w-[152px] p-2 pb-4 rounded-md'>" +
+            "<div class='w-full aspect-[4/4.2] bg-slate-900 rounded-sm overflow-hidden relative'>" +
+            "<img src='" + imgSrc + "' alt='" + escapeHtml(p.date) + "' loading='lazy' class='w-full h-full object-cover pointer-events-none'/>" +
+            "<span class='absolute top-1.5 right-1.5 bg-black/55 text-amber-200 text-[9px] font-bold px-1.5 py-0.5 rounded-full'>" + String(idx + 1).padStart(2, "0") + "</span>" +
+            "</div>" +
+            "<p class='font-script text-stone-800 text-[16px] leading-tight mt-2 truncate px-0.5'>" + escapeHtml(p.caption) + "</p>" +
+            "<p class='text-[9px] text-stone-400 uppercase tracking-wider mt-0.5'>" + escapeHtml(p.date) + "</p>" +
+            "</div>";
+
+          el.addEventListener("click", function () {
+            if (ropeDragged) return;
+            openLightbox(idx);
+          });
+          items.appendChild(el);
+        })(i);
+      }
+
+      updateRopeProgress();
+    }
+
+    function updateRopeProgress() {
+      const vp = document.getElementById("ropeViewport");
+      const max = Math.max(1, vp.scrollWidth - vp.clientWidth);
+      const ratio = Math.min(1, Math.max(0, vp.scrollLeft / max));
+      const idx = Math.min(40, Math.max(1, Math.round(ratio * 39) + 1));
+      document.getElementById("ropeCounter").textContent = String(idx).padStart(2, "0") + " / 40";
+      document.getElementById("ropeProgressBar").style.width = Math.max(4, ratio * 100) + "%";
+    }
+
+    function openLightbox(idx) {
+      lightboxIdx = idx;
+      const p = MEMORY_PHOTOS[idx];
+      document.getElementById("lightboxImg").src = p.src ? p.src : makePolaroidSvg(idx);
+      document.getElementById("lightboxBadge").textContent = "#" + String(idx + 1).padStart(2, "0") + " / 40";
+      document.getElementById("lightboxCaption").textContent = p.caption;
+      document.getElementById("lightboxDate").textContent = p.date;
+      const m = document.getElementById("lightboxModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      sound.tone(660, "sine", 0.14, 0.05, 0);
+    }
+
+    function closeLightbox() {
+      const m = document.getElementById("lightboxModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function initStage5() {
+      if (!ropeReady) {
+        ropeReady = true;
+        const vp = document.getElementById("ropeViewport");
+        vp.addEventListener("scroll", updateRopeProgress, { passive: true });
+        vp.addEventListener("wheel", function (e) {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            vp.scrollLeft += e.deltaY * 1.15;
+          }
+        }, { passive: false });
+
+        let down = false;
+        let sx = 0;
+        let sl = 0;
+        vp.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "touch") return;
+          down = true;
+          ropeDragged = false;
+          sx = e.clientX;
+          sl = vp.scrollLeft;
+          vp.classList.add("is-dragging");
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!down) return;
+          const dx = e.clientX - sx;
+          if (Math.abs(dx) > 6) ropeDragged = true;
+          vp.scrollLeft = sl - dx * 1.2;
+        });
+        window.addEventListener("pointerup", function () {
+          if (!down) return;
+          down = false;
+          vp.classList.remove("is-dragging");
+          setTimeout(function () {
+            ropeDragged = false;
+          }, 50);
+        });
+
+        document.getElementById("btnRopeLeft").addEventListener("click", function () {
+          vp.scrollBy({ left: -CARD_GAP * 2, behavior: "smooth" });
+        });
+        document.getElementById("btnRopeRight").addEventListener("click", function () {
+          vp.scrollBy({ left: CARD_GAP * 2, behavior: "smooth" });
+        });
+
+        document.getElementById("btnLightboxClose").addEventListener("click", closeLightbox);
+        document.getElementById("lightboxModal").addEventListener("click", function (e) {
+          if (e.target.id === "lightboxModal") closeLightbox();
+        });
+        document.getElementById("btnLightboxPrev").addEventListener("click", function () {
+          openLightbox((lightboxIdx - 1 + 40) % 40);
+        });
+        document.getElementById("btnLightboxNext").addEventListener("click", function () {
+          openLightbox((lightboxIdx + 1) % 40);
+        });
+      }
+      renderRope();
+    }
+
+    /**
+     * =========================================================================
+     * 11. STAGE 6: 3D ENVELOPE & TYPEWRITER LETTER
+     * =========================================================================
+     */
+    let typeTimer = null;
+
+    function initStage6() {
+      if (typeTimer) clearInterval(typeTimer);
+      document.getElementById("envHeader").classList.remove("hidden");
+      const wrap = document.getElementById("envelopeWrap");
+      wrap.classList.remove("hidden", "opened");
+      document.getElementById("letterCard").classList.add("hidden");
+      document.getElementById("letterOutput").innerHTML = "";
+    }
+
+    function openEnvelope() {
+      const wrap = document.getElementById("envelopeWrap");
+      if (wrap.classList.contains("opened")) return;
+      wrap.classList.add("opened");
+      sound.chime();
+      const r = wrap.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 48, false);
+
+      stageTimers.push(setTimeout(function () {
+        wrap.classList.add("hidden");
+        document.getElementById("envHeader").classList.add("hidden");
+        document.getElementById("letterCard").classList.remove("hidden");
+
+        const out = document.getElementById("letterOutput");
+        const txt = config.letter;
+        let idx = 0;
+        typeTimer = setInterval(function () {
+          idx++;
+          out.innerHTML = escapeHtml(txt.slice(0, idx)) + "<span class='type-cursor'></span>";
+          if (idx >= txt.length) {
+            clearInterval(typeTimer);
+          }
+        }, 28);
+      }, 760));
+    }
+
+    /**
+     * =========================================================================
+     * 12. STAGE 7: GRAND FINALE
+     * =========================================================================
+     */
+    function initStage7() {
+      sound.chime();
+      spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.38, 45, false);
+      spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.38, 45, true);
+    }
+
+    /**
+     * =========================================================================
+     * 13. MAIN LOOP & DOMContentLoaded INITIALIZATION
+     * =========================================================================
+     */
+    function animate(ts) {
+      if (!lastFrameTime) lastFrameTime = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTime) / 1000));
+      lastFrameTime = ts;
+      const nowSec = ts / 1000;
+
+      updateFx(dt, nowSec);
+      if (currentStage === "stage1") updateStage1(dt);
+      if (currentStage === "stage2") updateStage2(dt, nowSec);
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      initFx();
+      applyConfig();
+      renderDots();
+      goToStage("stage1");
+
+      // Unlock / start YouTube background music on the very first interaction
+      function unlockMusicOnce() {
+        ytMusic.unlockAndPlay();
+        sound.init();
+      }
+      document.addEventListener("pointerdown", unlockMusicOnce, { once: true, passive: true });
+      document.addEventListener("keydown", unlockMusicOnce, { once: true });
+
+      document.getElementById("btnTopReplay").addEventListener("click", function () { goToStage("stage1"); });
+      document.getElementById("btnMute").addEventListener("click", function () { sound.toggleMute(); });
+      document.getElementById("btnStage1Skip").addEventListener("click", function () { goToStage("stage2"); });
+      document.getElementById("btnTreeNext").addEventListener("click", function () { goToStage("stage3"); });
+      document.getElementById("btnCakeNext").addEventListener("click", function () { goToStage("stage4"); });
+      document.getElementById("btnBalloonsNext").addEventListener("click", function () { goToStage("stage5"); });
+      document.getElementById("btnRopeNext").addEventListener("click", function () { goToStage("stage6"); });
+      document.getElementById("btnWaxSeal").addEventListener("click", openEnvelope);
+      document.getElementById("envelopeWrap").addEventListener("click", openEnvelope);
+      document.getElementById("btnLetterNext").addEventListener("click", function () { goToStage("stage7"); });
+      document.getElementById("btnFinaleBurst").addEventListener("click", function () {
+        sound.chime();
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 75, true);
+      });
+      document.getElementById("btnFinaleReplay").addEventListener("click", function () { goToStage("stage1"); });
+
+      window.addEventListener("resize", function () {
+        initFx();
+        if (currentStage === "stage1") initStage1();
+        if (currentStage === "stage2") initStage2();
+      });
+
+      lastFrameTime = performance.now();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
