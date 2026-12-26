@@ -1957,6 +1957,13 @@
       document.addEventListener("pointerdown", unlockMusicOnce, { once: true, passive: true });
       document.addEventListener("keydown", unlockMusicOnce, { once: true });
 
+      document.getElementById("btnTopReplay").addEventListener("click", function () { goToStage("stage1"); });
+      document.getElementById("btnMute").addEventListener("click", function () { sound.toggleMute(); });
+      document.getElementById("btnStage1Skip").addEventListener("click", function () { goToStage("stage2"); });
+      document.getElementById("btnTreeNext").addEventListener("click", function () { goToStage("stage3"); });
+      document.getElementById("btnCakeNext").addEventListener("click", function () { goToStage("stage4"); });
+      document.getElementById("btnBalloonsNext").addEventListener("click", function () { goToStage("stage5"); });
+
       // If YouTube IFrame API fails to load (e.g. offline/adblock/sandbox), enable fallback after 3s
       setTimeout(function () {
         if (!ytMusic.ready && !ytMusic.muted) {
