@@ -291,6 +291,26 @@
       50% { opacity: 0; }
     }
 
+    @keyframes finaleSlideUp {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 44px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .finale-slide-up {
+      opacity: 0;
+      transform: translate3d(0, 44px, 0);
+    }
+
+    .stage.active .finale-slide-up {
+      animation: finaleSlideUp 1.05s var(--ease-smooth) 0.18s forwards;
+    }
+
     .type-cursor {
       display: inline-block;
       width: 2px;
@@ -523,20 +543,16 @@
           <span id="ropeCounter" class="bg-black/35 backdrop-blur-md border border-amber-300/35 text-amber-200 text-xs font-semibold px-3 py-1.5 rounded-full">
             01 / 40
           </span>
-          <label class="bg-amber-300/20 hover:bg-amber-300/35 border border-amber-300/50 text-amber-200 text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-pointer inline-flex items-center gap-1.5 transition">
-            <span>📁 Bulk Upload Photos (up to 40)</span>
-            <input id="stage5BulkInput" type="file" accept="image/*" multiple class="hidden">
-          </label>
         </div>
       </div>
 
       <!-- Horizontal Hanging Rope Viewport -->
-      <div class="relative w-full flex-1 flex items-center min-h-[290px] sm:min-h-[340px] my-1">
+      <div class="relative w-full flex-1 flex items-center min-h-[340px] sm:min-h-[410px] my-1">
         <button id="btnRopeLeft" type="button" aria-label="Scroll Left" class="hidden sm:flex absolute left-3 z-40 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white items-center justify-center text-xl shadow-xl backdrop-blur-md transition">‹</button>
         <button id="btnRopeRight" type="button" aria-label="Scroll Right" class="hidden sm:flex absolute right-3 z-40 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white items-center justify-center text-xl shadow-xl backdrop-blur-md transition">›</button>
 
         <div id="ropeViewport" class="rope-scroll-viewport w-full h-full flex items-center">
-          <div id="ropeTrack" class="relative h-[290px] sm:h-[330px] shrink-0">
+          <div id="ropeTrack" class="relative h-[345px] sm:h-[405px] shrink-0">
             <svg id="ropeSvg" class="absolute top-0 left-0 h-[120px] pointer-events-none z-10 overflow-visible"></svg>
             <div id="ropeItems" class="relative w-full h-full z-20"></div>
           </div>
@@ -605,22 +621,40 @@
   <!-- ========================================================= -->
   <!-- STAGE 7: GRAND FINALE                                     -->
   <!-- ========================================================= -->
-  <section id="stage7" class="stage bg-crimson-stage text-center">
-    <div class="text-6xl sm:text-7xl mb-3">🎉</div>
-    <p class="text-amber-300 text-xs sm:text-sm uppercase tracking-[0.24em] font-semibold mb-1">Cheers To You</p>
-    <h2 class="font-display font-bold hero-title text-white golden-glow mb-3">
-      Happy Birthday, <span id="finaleName">Tanvi</span>!
-    </h2>
-    <p class="text-pink-100/90 body-fluid max-w-md mb-7">
-      May every wish you made today turn into a beautiful memory this year. 💖
-    </p>
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <button id="btnFinaleBurst" type="button" class="btn-gold px-6 py-3 rounded-full text-sm sm:text-base">
-        Burst Confetti ✨
-      </button>
-      <button id="btnFinaleReplay" type="button" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-6 py-3 rounded-full text-sm sm:text-base transition">
-        Replay Experience ↻
-      </button>
+  <section id="stage7" class="stage bg-crimson-stage text-center !p-0">
+    <!-- Full-screen local video placeholder (set FINALE_VIDEO_SRC or drop a local .mp4 beside index.html) -->
+    <video
+      id="finaleVideo"
+      class="absolute inset-0 w-full h-full object-cover z-0 opacity-0 transition-opacity duration-700 pointer-events-none"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster="https://placehold.co/1080x1920/4c0519/fde68a?text=Add+finale.mp4+Here"
+    ></video>
+
+    <!-- Soft dark gradient scrim so slid-up text stays crisp over the video -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/35 to-black/45 pointer-events-none"></div>
+
+    <!-- Finale content that slides up gently -->
+    <div class="finale-slide-up relative z-20 w-full max-w-lg flex flex-col items-center px-6 py-10 mt-auto mb-12 sm:mb-16">
+      <div class="text-6xl sm:text-7xl mb-3">🎉</div>
+      <p class="text-amber-300 text-xs sm:text-sm uppercase tracking-[0.24em] font-semibold mb-1">Cheers To You</p>
+      <h2 class="font-display font-bold hero-title text-white golden-glow mb-3">
+        Happy Birthday, <span id="finaleName">Tanvi</span>!
+      </h2>
+      <p class="text-pink-100/90 body-fluid max-w-md mb-7">
+        May every wish you made today turn into a beautiful memory this year. 💖
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btnFinaleBurst" type="button" class="btn-gold px-6 py-3 rounded-full text-sm sm:text-base">
+          Burst Confetti ✨
+        </button>
+        <button id="btnFinaleReplay" type="button" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-6 py-3 rounded-full text-sm sm:text-base transition">
+          Replay Experience ↻
+        </button>
+      </div>
     </div>
   </section>
 
@@ -633,8 +667,8 @@
     <button id="btnLightboxNext" type="button" aria-label="Next" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center transition">›</button>
 
     <div class="flex flex-col items-center max-w-sm w-full">
-      <div class="bg-[#fffdf9] p-3.5 pb-6 rounded-2xl shadow-2xl w-full">
-        <div class="w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-slate-900 relative">
+      <div class="bg-[#fffdf9] p-3.5 pb-6 rounded-2xl shadow-2xl w-full flex flex-col items-center">
+        <div class="w-full max-w-[270px] sm:max-w-[300px] aspect-[9/16] rounded-xl overflow-hidden bg-slate-900 relative">
           <img id="lightboxImg" src="" alt="Polaroid Zoom" class="w-full h-full object-cover" />
           <span id="lightboxBadge" class="absolute top-2.5 left-2.5 bg-black/60 text-amber-200 text-xs font-bold px-2.5 py-1 rounded-full">#01 / 40</span>
         </div>
@@ -734,6 +768,7 @@
      */
     const YT_MUSIC_VIDEO_ID = "PUHbKn72Azc";
     const LOCAL_AUDIO_SRC = "Tose Naina Mickey Virus Video Song Manish Paul - T-Series.mp3";
+    const FINALE_VIDEO_SRC = "finale.mp4"; // Place finale.mp4 in the same folder as index.html
 
     const ytMusic = {
       player: null,
@@ -1232,10 +1267,10 @@
 
     function initStage1() {
       const s = sizeCanvasHiDPI(cupidCanvas, cupidCtx);
-      cW = s.w;
-      cH = s.h;
-      bow.ax = cW < 640 ? cW * 0.25 : cW * 0.22;
-      bow.ay = cH * 0.72;
+      cW = s.w || window.innerWidth;
+      cH = s.h || window.innerHeight;
+      bow.ax = cW < 640 ? Math.max(72, cW * 0.24) : Math.max(110, cW * 0.22);
+      bow.ay = Math.min(cH - 120, Math.max(180, cH * 0.68));
       bow.px = bow.ax;
       bow.py = bow.ay;
       bow.x = bow.ax;
@@ -1313,6 +1348,9 @@
     }
 
     function updateStage1(dt) {
+      if (!cW || !cH || bow.ax === 0) {
+        initStage1();
+      }
       cupidCtx.clearRect(0, 0, cW, cH);
       const t = getTargetHeart();
 
@@ -1351,20 +1389,33 @@
       cupidCtx.save();
       cupidCtx.translate(bow.ax, bow.ay);
       cupidCtx.rotate(bow.angle);
+
+      // Subtle glow behind the bow so it pops against dark plum
+      cupidCtx.shadowColor = "rgba(245, 200, 107, 0.65)";
+      cupidCtx.shadowBlur = 16;
+
       cupidCtx.strokeStyle = "#f5c86b";
-      cupidCtx.lineWidth = 6;
+      cupidCtx.lineWidth = 6.5;
       cupidCtx.lineCap = "round";
       cupidCtx.beginPath();
       cupidCtx.moveTo(-12, -56);
-      cupidCtx.quadraticCurveTo(30, 0, -12, 56);
+      cupidCtx.quadraticCurveTo(32, 0, -12, 56);
       cupidCtx.stroke();
-      cupidCtx.strokeStyle = "rgba(255, 240, 246, 0.85)";
-      cupidCtx.lineWidth = 2;
+
+      cupidCtx.shadowBlur = 0;
+      cupidCtx.strokeStyle = "rgba(255, 248, 252, 0.92)";
+      cupidCtx.lineWidth = 2.2;
       cupidCtx.beginPath();
       cupidCtx.moveTo(-12, -56);
       cupidCtx.lineTo(pullBack, 0);
       cupidCtx.lineTo(-12, 56);
       cupidCtx.stroke();
+
+      // Anchor grip indicator so users immediately see where to pull
+      cupidCtx.fillStyle = "rgba(245, 200, 107, 0.22)";
+      cupidCtx.beginPath();
+      cupidCtx.arc(0, 0, 22, 0, Math.PI * 2);
+      cupidCtx.fill();
       cupidCtx.restore();
 
       if (!bow.hit) {
@@ -1373,18 +1424,20 @@
         cupidCtx.save();
         cupidCtx.translate(ax, ay);
         cupidCtx.rotate(bow.angle);
+        cupidCtx.shadowColor = "rgba(255, 107, 157, 0.7)";
+        cupidCtx.shadowBlur = 10;
         cupidCtx.strokeStyle = "#fde68a";
-        cupidCtx.lineWidth = 3;
+        cupidCtx.lineWidth = 3.5;
         cupidCtx.beginPath();
-        cupidCtx.moveTo(-34, 0);
-        cupidCtx.lineTo(26, 0);
+        cupidCtx.moveTo(-36, 0);
+        cupidCtx.lineTo(28, 0);
         cupidCtx.stroke();
         cupidCtx.fillStyle = "#ff6b9d";
         cupidCtx.beginPath();
-        cupidCtx.moveTo(38, 0);
-        cupidCtx.lineTo(22, -8);
-        cupidCtx.lineTo(26, 0);
-        cupidCtx.lineTo(22, 8);
+        cupidCtx.moveTo(42, 0);
+        cupidCtx.lineTo(24, -9);
+        cupidCtx.lineTo(28, 0);
+        cupidCtx.lineTo(24, 9);
         cupidCtx.closePath();
         cupidCtx.fill();
         cupidCtx.restore();
@@ -1780,12 +1833,12 @@
 
           el.innerHTML =
             "<div class='clothespin z-20 mb-[-10px]'></div>" +
-            "<div class='hanging-polaroid-frame w-[152px] p-2 pb-4 rounded-md'>" +
+            "<div class='hanging-polaroid-frame w-[144px] p-2 pb-3.5 rounded-md'>" +
             "<div class='w-full aspect-[4/4.2] bg-slate-900 rounded-sm overflow-hidden relative'>" +
             "<img src='" + imgSrc + "' alt='" + escapeHtml(p.date) + "' class='w-full h-full object-cover pointer-events-none'/>" +
             "<span class='absolute top-1.5 right-1.5 bg-black/55 text-amber-200 text-[9px] font-bold px-1.5 py-0.5 rounded-full'>" + String(idx + 1).padStart(2, "0") + "</span>" +
             "</div>" +
-            "<p class='font-script text-stone-800 text-[16px] leading-tight mt-2 truncate px-0.5'>" + escapeHtml(p.caption) + "</p>" +
+            "<p class='font-script text-stone-800 text-[15px] leading-tight mt-2 truncate px-0.5'>" + escapeHtml(p.caption) + "</p>" +
             "<p class='text-[9px] text-stone-400 uppercase tracking-wider mt-0.5'>" + escapeHtml(p.date) + "</p>" +
             "</div>";
 
@@ -1878,19 +1931,6 @@
           vp.scrollBy({ left: CARD_GAP * 2, behavior: "smooth" });
         });
 
-        const bulkInput = document.getElementById("stage5BulkInput");
-        if (bulkInput) {
-          bulkInput.addEventListener("change", function (e) {
-            const files = Array.from(e.target.files || []).slice(0, MEMORY_PHOTOS.length);
-            if (!files.length) return;
-            files.forEach(function (file, idx) {
-              MEMORY_PHOTOS[idx].src = URL.createObjectURL(file);
-            });
-            renderRope();
-            showToast("Loaded " + files.length + " photos!");
-          });
-        }
-
         document.getElementById("btnLightboxClose").addEventListener("click", closeLightbox);
         document.getElementById("lightboxModal").addEventListener("click", function (e) {
           if (e.target.id === "lightboxModal") closeLightbox();
@@ -1953,6 +1993,33 @@
      * =========================================================================
      */
     function initStage7() {
+      const videoEl = document.getElementById("finaleVideo");
+      if (videoEl) {
+        if (FINALE_VIDEO_SRC) {
+          if (videoEl.getAttribute("src") !== FINALE_VIDEO_SRC) {
+            videoEl.src = FINALE_VIDEO_SRC;
+            videoEl.load();
+          }
+          videoEl.onerror = function () {
+            videoEl.classList.remove("opacity-100");
+            videoEl.classList.add("opacity-0");
+          };
+          videoEl.onloadeddata = function () {
+            videoEl.classList.remove("opacity-0");
+            videoEl.classList.add("opacity-100");
+          };
+          videoEl.play().catch(function () {});
+        }
+      }
+
+      // Restart the gentle slide-up transition each time Stage 7 is entered
+      const contentEl = document.querySelector("#stage7 .finale-slide-up");
+      if (contentEl) {
+        contentEl.classList.remove("finale-slide-up");
+        void contentEl.offsetWidth;
+        contentEl.classList.add("finale-slide-up");
+      }
+
       sound.chime();
       spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.38, 45, false);
       spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.38, 45, true);
